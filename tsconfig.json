@@ -2,6 +2,8 @@
   "extends": "@react-native/typescript-config",
   "compilerOptions": {
     "types": ["jest"],
+    "strict": true,
+    "moduleResolution": "bundler",
     /* Aliases */
     "paths": {
       "@app/*": ["./src/app/*"],
@@ -10,11 +12,9 @@
       "@pages/*": ["./src/pages/*"],
       "@shared/*": ["./src/shared/*"],
       "@widgets/*": ["./src/widgets/*"],
-
       "@/*": ["./src/*"]
     }
   },
-
   "include": ["src", "**/*.ts", "**/*.tsx"],
   "exclude": ["**/node_modules", "**/Pods"]
 }
