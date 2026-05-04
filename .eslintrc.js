@@ -9,4 +9,9 @@ module.exports = {
       },
     },
   },
+  rules: {
+    // 'sort-imports': 'off',
+    'import/order': 'off',
+    // '@typescript-eslint/member-ordering': 'off',
+  },
 };

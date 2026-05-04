@@ -7,9 +7,10 @@ import { Followed } from '@pages/followed';
 import { LogIn, Registration } from '@pages/log-in';
 import { MyDesk } from '@pages/my-desk';
 import { UsersDesks } from '@pages/users-desks';
+import { UiKit } from '@pages/ui-kit';
 
 const RootStack = createNativeStackNavigator({
-  initialRouteName: 'LogIn',
+  initialRouteName: 'UiKit',
   screens: {
     LogIn: {
       screen: LogIn,
@@ -26,6 +27,7 @@ const RootStack = createNativeStackNavigator({
     MyDesk,
     UsersDesks,
     Followed,
+    UiKit
   },
 });
 
