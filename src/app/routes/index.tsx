@@ -11,8 +11,18 @@ import { UsersDesks } from '@pages/users-desks';
 const RootStack = createNativeStackNavigator({
   initialRouteName: 'LogIn',
   screens: {
-    LogIn,
-    Registration,
+    LogIn: {
+      screen: LogIn,
+      options: {
+        headerShown: false,
+      },
+    },
+    Registration: {
+      screen: Registration,
+      options: {
+        headerShown: false,
+      },
+    },
     MyDesk,
     UsersDesks,
     Followed,
