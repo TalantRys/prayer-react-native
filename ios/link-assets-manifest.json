@@ -1,0 +1,41 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/app/fonts/Outfit Black.ttf",
+      "sha1": "d926ff07dc3286d8b429c0bbc5bdab4370364299"
+    },
+    {
+      "path": "src/app/fonts/Outfit Bold.ttf",
+      "sha1": "36e43f437bcb2e964293032446f615ab359e837a"
+    },
+    {
+      "path": "src/app/fonts/Outfit ExtraBold.ttf",
+      "sha1": "9f1ecb99ca4af0bb06879cec253472604a661853"
+    },
+    {
+      "path": "src/app/fonts/Outfit ExtraLight.ttf",
+      "sha1": "e70b732af63ee4b6b91652d572d9a1c16023ca50"
+    },
+    {
+      "path": "src/app/fonts/Outfit Light.ttf",
+      "sha1": "d9956ffed0360ed04246f693c75cd7df5b7d535f"
+    },
+    {
+      "path": "src/app/fonts/Outfit Medium.ttf",
+      "sha1": "62c6530a482347f485aebb6b13662c23be38d8d5"
+    },
+    {
+      "path": "src/app/fonts/Outfit Regular.ttf",
+      "sha1": "3fe50d55eb662ebbe2c6416d0fb3b1a43f5dcfd3"
+    },
+    {
+      "path": "src/app/fonts/Outfit SemiBold.ttf",
+      "sha1": "7c7f9d6ca29dcfb6a4c1275ddf4d13756c456c92"
+    },
+    {
+      "path": "src/app/fonts/Outfit Thin.ttf",
+      "sha1": "0869cc2d257147fcb0ca4d1c41207b917592c4c7"
+    }
+  ]
+}
