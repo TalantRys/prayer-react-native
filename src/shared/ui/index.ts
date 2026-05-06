@@ -1,25 +1,6 @@
-export {
-  Arrow,
-  Back,
-  CheckSubscribe,
-  Check,
-  Close,
-  Exit,
-  EyeClosed,
-  EyeOpen,
-  LoadingLargeDark,
-  LoadingLargeWhite,
-  LoadingMediumDark,
-  LoadingMediumWhite,
-  MyDesk,
-  Nonetwork,
-  PaperAirplane,
-  Plus,
-  PrayArms,
-  Profile,
-  Search,
-  Sketch,
-  Subscribers,
-  Trash,
-  UsersDesks,
-} from './icons';
+import UIText from './UIText';
+import UIView from './UIView';
+
+export * from './icons';
+
+export { UIText, UIView };

@@ -1,12 +1,10 @@
 import { HeaderTitle } from '@react-navigation/elements';
-import { COLORS, SPACING, TYPOGRAPHY } from '@shared/styles';
-import React from 'react';
-import { StyleSheet, View, Text, ScrollView } from 'react-native';
+import { COLORS, SPACING } from '@shared/styles';
 import {
   Arrow,
   Back,
-  CheckSubscribe,
   Check,
+  CheckSubscribe,
   Close,
   Exit,
   EyeClosed,
@@ -24,11 +22,17 @@ import {
   Search,
   Sketch,
   Subscribers,
+  UIText,
   Trash,
   UsersDesks,
 } from '@shared/ui';
+import React from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 const styles = StyleSheet.create({
+  main: {
+    padding: 20,
+  },
   Title: {
     fontSize: 40,
     marginBottom: SPACING.space5,
@@ -41,42 +45,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     marginBottom: SPACING.space3,
-    // backgroundColor: 'white',
   },
   text: {
-    ...TYPOGRAPHY.title1Bold,
     color: COLORS.primary[700],
   },
 });
 
 export default function UiKit() {
   return (
-    <ScrollView
-      style={{
-        padding: 20,
-      }}
-    >
+    <ScrollView style={styles.main}>
       <View style={styles.Typography}>
         <HeaderTitle style={styles.Title}>Typography</HeaderTitle>
 
-        <Text style={styles.text}>Title 1_Bold_28pt</Text>
-        <Text style={TYPOGRAPHY.title2SemiBold}>Title 2_SemiBold_28pt</Text>
+        <UIText variant={'title1Bold'} textAlign="right" style={styles.text}>
+          Title 1_Bold_28pt
+        </UIText>
+        <UIText variant={'title2SemiBold'}>Title 2_SemiBold_28pt</UIText>
 
-        <Text style={TYPOGRAPHY.headline1Semibold}>
-          Headline 1_Semibold_20pt
-        </Text>
-        <Text style={TYPOGRAPHY.headline2Medium}>Headline 2_Medium_18pt</Text>
-        <Text style={TYPOGRAPHY.headline3Regular}>Headline 3_Regular_18pt</Text>
-        <Text style={TYPOGRAPHY.headline4Semibold}>
-          Headline 4_Semibold_16pt
-        </Text>
+        <UIText variant={'headline1Semibold'}>Headline 1_Semibold_20pt</UIText>
+        <UIText variant={'headline2Medium'}>Headline 2_Medium_18pt</UIText>
+        <UIText variant={'headline3Regular'}>Headline 3_Regular_18pt</UIText>
+        <UIText variant={'headline4Semibold'}>Headline 4_Semibold_16pt</UIText>
 
-        <Text style={TYPOGRAPHY.body1Medium}>Body1_Medium_16pt</Text>
-        <Text style={TYPOGRAPHY.body2Regular}>Body2_Regular_16pt</Text>
-        <Text style={TYPOGRAPHY.body3Bold}>Body3_Bold_14pt</Text>
-        <Text style={TYPOGRAPHY.body4Regular}>Body4_Regular_14pt</Text>
+        <UIText variant={'body1Medium'}>Body1_Medium_16pt</UIText>
+        <UIText variant={'body2Regular'}>Body2_Regular_16pt</UIText>
+        <UIText variant={'body3Bold'}>Body3_Bold_14pt</UIText>
+        <UIText variant={'body4Regular'}>Body4_Regular_14pt</UIText>
 
-        <Text style={TYPOGRAPHY.caption1Regular}>Caption1_Regular_12pt</Text>
+        <UIText variant={'caption1Regular'}>Caption1_Regular_12pt</UIText>
       </View>
 
       <View>

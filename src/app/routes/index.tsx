@@ -11,7 +11,7 @@ import { UiKit } from '@pages/ui-kit';
 import { AppRoutes } from '@shared/constants';
 
 const RootStack = createNativeStackNavigator({
-  initialRouteName: AppRoutes.LogIn,
+  initialRouteName: AppRoutes.UIKit,
   screens: {
     [AppRoutes.LogIn]: {
       screen: LogIn,
