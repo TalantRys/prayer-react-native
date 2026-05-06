@@ -7,25 +7,28 @@ import { Followed } from '@pages/followed';
 import { LogIn, Registration } from '@pages/log-in';
 import { MyDesk } from '@pages/my-desk';
 import { UsersDesks } from '@pages/users-desks';
+import { UiKit } from '@pages/ui-kit';
+import { AppRoutes } from '@shared/constants';
 
 const RootStack = createNativeStackNavigator({
-  initialRouteName: 'LogIn',
+  initialRouteName: AppRoutes.LogIn,
   screens: {
-    LogIn: {
+    [AppRoutes.LogIn]: {
       screen: LogIn,
       options: {
         headerShown: false,
       },
     },
-    Registration: {
+    [AppRoutes.Registration]: {
       screen: Registration,
       options: {
         headerShown: false,
       },
     },
-    MyDesk,
-    UsersDesks,
-    Followed,
+    [AppRoutes.MyDesk]: MyDesk,
+    [AppRoutes.UsersDesks]: UsersDesks,
+    [AppRoutes.Followed]: Followed,
+    [AppRoutes.UIKit]: UiKit,
   },
 });
 
