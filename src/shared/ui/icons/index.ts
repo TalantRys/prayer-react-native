@@ -8,8 +8,8 @@ import EyeClosed from './eye closed.svg';
 import EyeOpen from './eye open.svg';
 import LoadingLargeDark from './Loading large dark.svg';
 import LoadingLargeWhite from './Loading large white.svg';
-import LoadingMediumDark from './Loading medium dark.svg';
-import LoadingMediumWhite from './Loading medium white.svg';
+// import LoadingMediumDark from './Loading medium dark.svg';
+// import LoadingMediumWhite from './Loading medium white.svg';
 import MyDesk from './My desk.svg';
 import Nonetwork from './Nonetwork.svg';
 import PaperAirplane from './Paper airplane.svg';
@@ -31,10 +31,10 @@ export {
   Exit,
   EyeClosed,
   EyeOpen,
-  LoadingLargeDark,
-  LoadingLargeWhite,
-  LoadingMediumDark,
-  LoadingMediumWhite,
+  LoadingLargeDark as LoadingDark,
+  LoadingLargeWhite as LoadingWhite,
+  // LoadingMediumDark,
+  // LoadingMediumWhite,
   MyDesk,
   Nonetwork,
   PaperAirplane,

@@ -9,10 +9,6 @@ import {
   Exit,
   EyeClosed,
   EyeOpen,
-  LoadingLargeDark,
-  LoadingLargeWhite,
-  LoadingMediumDark,
-  LoadingMediumWhite,
   MyDesk,
   Nonetwork,
   PaperAirplane,
@@ -25,17 +21,22 @@ import {
   UIText,
   Trash,
   UsersDesks,
+  UIButton,
+  UILoader,
 } from '@shared/ui';
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   main: {
     padding: 20,
   },
   Title: {
     fontSize: 40,
     marginBottom: SPACING.space5,
+  },
+  Block: {
+    marginBottom: SPACING.space8,
   },
   Typography: {
     marginBottom: SPACING.space8,
@@ -54,6 +55,19 @@ const styles = StyleSheet.create({
 export default function UiKit() {
   return (
     <ScrollView style={styles.main}>
+      <View style={styles.Block}>
+        <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
+
+        <UIButton>Confirm</UIButton>
+        <UIButton state={'loading'}>Confirm</UIButton>
+        <UIButton disabled>Confirm</UIButton>
+        <UIButton state={'exit'}>Confirm</UIButton>
+
+        <UIButton variant={'secondary'}>Follow</UIButton>
+        <UIButton variant={'secondary'} state={'loading'}>Follow</UIButton>
+        <UIButton variant={'secondary'} disabled>Follow</UIButton>
+      </View>
+
       <View style={styles.Typography}>
         <HeaderTitle style={styles.Title}>Typography</HeaderTitle>
 
@@ -85,10 +99,10 @@ export default function UiKit() {
           <Exit />
           <EyeClosed />
           <EyeOpen />
-          <LoadingLargeDark />
-          <LoadingLargeWhite />
-          <LoadingMediumDark />
-          <LoadingMediumWhite />
+          <UILoader size={'large'} />
+          <UILoader size={'medium'} />
+          <UILoader size={'medium'} dark={true} />
+          <UILoader size={'small'} dark={true} />
           <MyDesk />
           <PaperAirplane />
           <Plus />
