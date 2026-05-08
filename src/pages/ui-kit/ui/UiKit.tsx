@@ -23,6 +23,7 @@ import {
   UsersDesks,
   UIButton,
   UILoader,
+  SubscribeButton,
 } from '@shared/ui';
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -37,6 +38,7 @@ export const styles = StyleSheet.create({
   },
   Block: {
     marginBottom: SPACING.space8,
+    gap: 10,
   },
   Typography: {
     marginBottom: SPACING.space8,
@@ -45,7 +47,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
+    gap: 5,
     marginBottom: SPACING.space3,
+    backgroundColor: COLORS.primary[500],
   },
   text: {
     color: COLORS.primary[700],
@@ -58,14 +62,28 @@ export default function UiKit() {
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
 
+        <UIText>Primary</UIText>
         <UIButton>Confirm</UIButton>
         <UIButton state={'loading'}>Confirm</UIButton>
         <UIButton disabled>Confirm</UIButton>
         <UIButton state={'exit'}>Confirm</UIButton>
 
+        <UIText>Secondary</UIText>
         <UIButton variant={'secondary'}>Follow</UIButton>
-        <UIButton variant={'secondary'} state={'loading'}>Follow</UIButton>
-        <UIButton variant={'secondary'} disabled>Follow</UIButton>
+        <UIButton variant={'secondary'} state={'loading'}>
+          Follow
+        </UIButton>
+        <UIButton variant={'secondary'} disabled>
+          Follow
+        </UIButton>
+
+        <UIText>Subscribe button</UIText>
+        <SubscribeButton subscribed={true} />
+        <SubscribeButton subscribed={true} state={'loading'} />
+        <SubscribeButton subscribed={true} disabled />
+        <SubscribeButton />
+        <SubscribeButton state={'loading'} />
+        <SubscribeButton disabled />
       </View>
 
       <View style={styles.Typography}>
