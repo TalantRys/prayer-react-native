@@ -1,8 +1,8 @@
 export const enum AppRoutes {
-  UIKit = 'ui-kit',
-  Followed = 'followed',
-  LogIn = 'log-in',
-  Registration = 'registration',
-  MyDesk = 'my-desk',
-  UsersDesks = 'users-desks',
+  UIKit = 'UIKit',
+  Followed = 'Followed',
+  LogIn = 'LogIn',
+  Registration = 'Registration',
+  MyDesk = 'MyDesk',
+  UsersDesks = 'UsersDesks',
 }

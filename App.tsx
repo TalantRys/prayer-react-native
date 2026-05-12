@@ -8,7 +8,7 @@ const MyTheme: Theme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    primary: COLORS.additional.error,
+    primary: COLORS.card.orange,
     background: COLORS.bgColor,
     card: COLORS.primary[200],
     text: COLORS.primary[800],

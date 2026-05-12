@@ -1,4 +1,5 @@
 import { HeaderTitle } from '@react-navigation/elements';
+import { AppRoutes } from '@shared/constants';
 import { COLORS, SPACING } from '@shared/styles';
 import {
   Arrow,
@@ -24,6 +25,7 @@ import {
   UIButton,
   UILoader,
   SubscribeButton,
+  UILink,
 } from '@shared/ui';
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -84,6 +86,10 @@ export default function UiKit() {
         <SubscribeButton />
         <SubscribeButton state={'loading'} />
         <SubscribeButton disabled />
+
+        <UIText>Text button</UIText>
+        <UILink screen={AppRoutes.LogIn}>Log in</UILink>
+        <UILink screen={AppRoutes.LogIn} disabled={true}>Log in</UILink>
       </View>
 
       <View style={styles.Typography}>
