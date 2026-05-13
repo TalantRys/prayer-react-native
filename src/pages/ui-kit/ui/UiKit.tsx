@@ -28,7 +28,7 @@ import {
   UILink,
   IconButton,
 } from '@shared/ui';
-import React from 'react';
+import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -62,6 +62,9 @@ export const styles = StyleSheet.create({
 });
 
 export default function UiKit() {
+  const [isSubscribed, setIsSubscribed] = useState(true);
+  const handleSubscribed = () => setIsSubscribed(state => !state);
+
   return (
     <ScrollView style={styles.main}>
       <View style={styles.Block}>
@@ -83,12 +86,31 @@ export default function UiKit() {
         </UIButton>
 
         <UIText>Subscribe button</UIText>
-        <SubscribeButton subscribed={true} />
-        <SubscribeButton subscribed={true} state={'loading'} />
-        <SubscribeButton subscribed={true} disabled />
-        <SubscribeButton />
-        <SubscribeButton state={'loading'} />
-        <SubscribeButton disabled />
+        <SubscribeButton subscribed={isSubscribed} onPress={handleSubscribed} />
+        <SubscribeButton
+          subscribed={isSubscribed}
+          onPress={handleSubscribed}
+          state={'loading'}
+        />
+        <SubscribeButton
+          subscribed={isSubscribed}
+          onPress={handleSubscribed}
+          disabled
+        />
+        <SubscribeButton
+          subscribed={!isSubscribed}
+          onPress={handleSubscribed}
+        />
+        <SubscribeButton
+          subscribed={!isSubscribed}
+          onPress={handleSubscribed}
+          state={'loading'}
+        />
+        <SubscribeButton
+          subscribed={!isSubscribed}
+          onPress={handleSubscribed}
+          disabled
+        />
 
         <UIText>Text button</UIText>
         <UILink screen={AppRoutes.LogIn}>Log in</UILink>

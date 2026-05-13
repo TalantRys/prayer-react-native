@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import React, { FC, useState } from 'react';
+import React, { FC } from 'react';
 import UIButton, { UIButtonProps } from './UIButton';
 import { CheckSubscribe } from './icons';
 import { COLORS } from '@shared/styles';
@@ -22,26 +22,20 @@ const SubscribeButton = ({
   state,
   ...props
 }: SubscribeButtonProps) => {
-  const [isSubscribe, setIsSubscribe] = useState(subscribed);
-
-  const handlePress = () => {
-    setIsSubscribe(!isSubscribe);
-  };
   return (
     <UIButton
-      onPress={handlePress}
+      {...props}
       style={({ pressed }) => [
         styles.root,
         pressed && styles.pressed,
         state === 'loading' && styles.loading,
-        isSubscribe && styles.subscribed,
+        subscribed && styles.subscribed,
       ]}
-      icon={isSubscribe ? Icon : undefined}
+      icon={subscribed ? Icon : undefined}
       variant={'secondary'}
       state={state}
-      {...props}
     >
-      <>{isSubscribe ? subscribedTitle : title}</>
+      <>{subscribed ? subscribedTitle : title}</>
     </UIButton>
   );
 };
