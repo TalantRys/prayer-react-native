@@ -32,33 +32,26 @@ const UIButton = ({
   ...props
 }: PropsWithChildren<UIButtonProps>) => {
   const ButtonState = useMemo(() => {
-    let initial,
-      pressed,
-      disabled = null;
-
     switch (variant) {
       case 'primary':
-        initial = COLORS.primary[800];
-        pressed = COLORS.primary[700];
-        disabled = COLORS.primary[500];
-        break;
+        return {
+          initial: COLORS.primary[800],
+          pressed: COLORS.primary[700],
+          disabled: COLORS.primary[500],
+        };
       case 'secondary':
-        initial = COLORS.primary[300];
-        pressed = COLORS.primary[600];
-        disabled = COLORS.primary[300];
-        break;
+        return {
+          initial: COLORS.primary[300],
+          pressed: COLORS.primary[600],
+          disabled: COLORS.primary[300],
+        };
       case 'tertiary':
-        initial = COLORS.primary[100];
-        pressed = COLORS.primary[600];
-        disabled = COLORS.primary[300];
-        break;
+        return {
+          initial: COLORS.primary[100],
+          pressed: COLORS.primary[600],
+          disabled: COLORS.primary[300],
+        };
     }
-
-    return {
-      initial,
-      pressed,
-      disabled,
-    };
   }, [variant]);
 
   const textColorMemo = useMemo(
@@ -96,7 +89,7 @@ const UIButton = ({
     });
 
   return (
-    <Pressable style={styleMemo} {...props}>
+    <Pressable {...props} style={styleMemo}>
       {state === 'loading' ? (
         <UILoader
           size={'medium'}

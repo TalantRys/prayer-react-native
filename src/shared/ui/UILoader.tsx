@@ -46,10 +46,10 @@ const UILoader: FC<LoaderProps> = ({
       ]}
     >
       <Loader
+        {...props}
         width={styles[size].width}
         height={styles[size].height}
-        style={[styles.loader, style]}
-        {...props}
+        style={[style]}
       />
     </Animated.View>
   );
@@ -59,11 +59,9 @@ export default UILoader;
 
 const styles = StyleSheet.create({
   root: {
-    // flex: 0,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  loader: {},
   small: {
     width: 18,
     height: 18,

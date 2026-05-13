@@ -7,13 +7,13 @@ export interface UIViewProps extends ViewProps {}
 function UIView({ style, ...props }: UIViewProps) {
   return (
     <View
+      {...props}
       style={[
         {
           backgroundColor: COLORS.primary[100],
         },
         style,
       ]}
-      {...props}
     />
   );
 }
