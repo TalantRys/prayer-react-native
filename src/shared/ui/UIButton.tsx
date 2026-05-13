@@ -14,7 +14,7 @@ import { SvgProps } from 'react-native-svg';
 
 export interface UIButtonProps extends PressableProps {
   radius?: keyof typeof RADIUS;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'tertiary';
   textVariant?: keyof typeof TYPOGRAPHY;
   state?: 'initial' | 'loading' | 'exit';
   icon?: FC<SvgProps>;
@@ -27,25 +27,43 @@ const UIButton = ({
   state = 'initial',
   style,
   icon,
-  disabled,
+  disabled: isDisabled,
   children,
   ...props
 }: PropsWithChildren<UIButtonProps>) => {
-  const ButtonState = useMemo(
-    () => ({
-      initial:
-        variant === 'primary' ? COLORS.primary[800] : COLORS.primary[300],
-      pressed:
-        variant === 'primary' ? COLORS.primary[700] : COLORS.primary[600],
-      disabled:
-        variant === 'primary' ? COLORS.primary[500] : COLORS.primary[300],
-    }),
-    [variant],
-  );
+  const ButtonState = useMemo(() => {
+    let initial,
+      pressed,
+      disabled = null;
+
+    switch (variant) {
+      case 'primary':
+        initial = COLORS.primary[800];
+        pressed = COLORS.primary[700];
+        disabled = COLORS.primary[500];
+        break;
+      case 'secondary':
+        initial = COLORS.primary[300];
+        pressed = COLORS.primary[600];
+        disabled = COLORS.primary[300];
+        break;
+      case 'tertiary':
+        initial = COLORS.primary[100];
+        pressed = COLORS.primary[600];
+        disabled = COLORS.primary[300];
+        break;
+    }
+
+    return {
+      initial,
+      pressed,
+      disabled,
+    };
+  }, [variant]);
 
   const textColorMemo = useMemo(
-    () => (variant === 'primary' ? 100 : disabled ? 600 : 800),
-    [variant, disabled],
+    () => (variant === 'primary' ? 100 : isDisabled ? 600 : 800),
+    [variant, isDisabled],
   );
 
   const styleMemo = useMemo(
@@ -61,39 +79,44 @@ const UIButton = ({
           state === 'loading' && {
             pointerEvents: 'none',
           },
-          disabled && {
+          isDisabled && {
             backgroundColor: ButtonState.disabled,
             pointerEvents: 'none',
           },
           styles.root,
           typeof style === 'function' ? style({ pressed }) : style,
         ],
-    [radius, state, ButtonState, disabled, style],
+    [radius, state, ButtonState, isDisabled, style],
   );
+
+  const IconElement =
+    icon &&
+    icon({
+      color: COLORS.primary[textColorMemo],
+    });
 
   return (
     <Pressable style={styleMemo} {...props}>
       {state === 'loading' ? (
         <UILoader
           size={'medium'}
-          dark={variant === 'secondary' ? true : false}
+          dark={
+            variant === 'secondary' || variant === 'tertiary' ? true : false
+          }
         />
       ) : (
         <>
-          <UIText
-            color={textColorMemo}
-            variant={textVariant}
-            textAlign={'center'}
-            style={[state === 'exit' && { color: COLORS.additional.error }]}
-          >
-            {children}
-          </UIText>
-          {icon &&
-            icon({
-              color: COLORS.primary[textColorMemo],
-              width: 16,
-              height: 16,
-            })}
+          {children && (
+            <UIText
+              color={textColorMemo}
+              variant={textVariant}
+              textAlign={'center'}
+              style={[state === 'exit' && { color: COLORS.additional.error }]}
+            >
+              {children}
+            </UIText>
+          )}
+          {IconElement}
         </>
       )}
     </Pressable>

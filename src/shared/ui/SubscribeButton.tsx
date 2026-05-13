@@ -11,7 +11,9 @@ interface SubscribeButtonProps extends UIButtonProps {
   subscribedTitle?: string;
 }
 
-const Icon: FC<SvgProps> = svgProps => <CheckSubscribe {...svgProps} />;
+const Icon: FC<SvgProps> = svgProps => (
+  <CheckSubscribe {...svgProps} width={16} height={16} />
+);
 
 const SubscribeButton = ({
   title = 'Follow',

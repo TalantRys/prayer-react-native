@@ -26,6 +26,7 @@ import {
   UILoader,
   SubscribeButton,
   UILink,
+  IconButton,
 } from '@shared/ui';
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -45,11 +46,13 @@ export const styles = StyleSheet.create({
   Typography: {
     marginBottom: SPACING.space8,
   },
-  Icons: {
+  flex: {
     flex: 1,
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 5,
+  },
+  Icons: {
     marginBottom: SPACING.space3,
     backgroundColor: COLORS.primary[500],
   },
@@ -89,7 +92,107 @@ export default function UiKit() {
 
         <UIText>Text button</UIText>
         <UILink screen={AppRoutes.LogIn}>Log in</UILink>
-        <UILink screen={AppRoutes.LogIn} disabled={true}>Log in</UILink>
+        <UILink screen={AppRoutes.LogIn} disabled={true}>
+          Log in
+        </UILink>
+
+        <UIText>Icon buttons</UIText>
+        <View style={styles.flex}>
+          <View>
+            <IconButton icon={Plus} />
+            <IconButton icon={Plus} state={'loading'} />
+            <IconButton icon={Plus} disabled={true} />
+          </View>
+          <View>
+            <IconButton
+              icon={PaperAirplane}
+              shadow={false}
+              size={'xl'}
+              radius={'radius4'}
+            />
+            <IconButton
+              icon={PaperAirplane}
+              shadow={false}
+              size={'xl'}
+              radius={'radius4'}
+              state={'loading'}
+            />
+            <IconButton
+              icon={PaperAirplane}
+              shadow={false}
+              size={'xl'}
+              radius={'radius4'}
+              disabled={true}
+            />
+          </View>
+          <View>
+            <IconButton
+              icon={PrayArms}
+              shadow={false}
+              size={'l'}
+              variant={'secondary'}
+            />
+            <IconButton
+              icon={PrayArms}
+              shadow={false}
+              size={'l'}
+              variant={'secondary'}
+              state={'loading'}
+            />
+            <IconButton
+              icon={PrayArms}
+              shadow={false}
+              size={'l'}
+              variant={'secondary'}
+              disabled={true}
+            />
+          </View>
+          <View>
+            <IconButton icon={Back} size={'m'} variant={'tertiary'} />
+            <IconButton
+              icon={Back}
+              size={'m'}
+              variant={'tertiary'}
+              state={'loading'}
+            />
+            <IconButton
+              icon={Back}
+              size={'m'}
+              variant={'tertiary'}
+              disabled={true}
+            />
+          </View>
+          <View>
+            <IconButton icon={Exit} size={'m'} variant={'tertiary'} />
+            <IconButton
+              icon={Exit}
+              size={'m'}
+              variant={'tertiary'}
+              state={'loading'}
+            />
+            <IconButton
+              icon={Exit}
+              size={'m'}
+              variant={'tertiary'}
+              disabled={true}
+            />
+          </View>
+          <View>
+            <IconButton icon={Close} size={'s'} variant={'secondary'} />
+            <IconButton
+              icon={Close}
+              size={'s'}
+              variant={'secondary'}
+              state={'loading'}
+            />
+            <IconButton
+              icon={Close}
+              size={'s'}
+              variant={'secondary'}
+              disabled={true}
+            />
+          </View>
+        </View>
       </View>
 
       <View style={styles.Typography}>
@@ -115,7 +218,7 @@ export default function UiKit() {
 
       <View>
         <HeaderTitle style={styles.Title}>Icons</HeaderTitle>
-        <View style={styles.Icons}>
+        <View style={[styles.Icons, styles.flex]}>
           <Back />
           <CheckSubscribe />
           <Check />
