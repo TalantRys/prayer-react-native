@@ -129,65 +129,65 @@ export default function UiKit() {
             <IconButton
               icon={PrayArms}
               shadow={false}
-              size={'l'}
+              size={'large'}
               variant={'secondary'}
             />
             <IconButton
               icon={PrayArms}
               shadow={false}
-              size={'l'}
+              size={'large'}
               variant={'secondary'}
               state={'loading'}
             />
             <IconButton
               icon={PrayArms}
               shadow={false}
-              size={'l'}
+              size={'large'}
               variant={'secondary'}
               disabled={true}
             />
           </View>
           <View>
-            <IconButton icon={Back} size={'m'} variant={'tertiary'} />
+            <IconButton icon={Back} size={'medium'} variant={'tertiary'} />
             <IconButton
               icon={Back}
-              size={'m'}
+              size={'medium'}
               variant={'tertiary'}
               state={'loading'}
             />
             <IconButton
               icon={Back}
-              size={'m'}
+              size={'medium'}
               variant={'tertiary'}
               disabled={true}
             />
           </View>
           <View>
-            <IconButton icon={Exit} size={'m'} variant={'tertiary'} />
+            <IconButton icon={Exit} size={'medium'} variant={'tertiary'} />
             <IconButton
               icon={Exit}
-              size={'m'}
+              size={'medium'}
               variant={'tertiary'}
               state={'loading'}
             />
             <IconButton
               icon={Exit}
-              size={'m'}
+              size={'medium'}
               variant={'tertiary'}
               disabled={true}
             />
           </View>
           <View>
-            <IconButton icon={Close} size={'s'} variant={'secondary'} />
+            <IconButton icon={Close} size={'small'} variant={'secondary'} />
             <IconButton
               icon={Close}
-              size={'s'}
+              size={'small'}
               variant={'secondary'}
               state={'loading'}
             />
             <IconButton
               icon={Close}
-              size={'s'}
+              size={'small'}
               variant={'secondary'}
               disabled={true}
             />

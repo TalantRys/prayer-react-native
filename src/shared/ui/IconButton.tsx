@@ -5,7 +5,7 @@ import { SvgProps } from 'react-native-svg';
 import UIButton, { UIButtonProps } from './UIButton';
 
 interface IconButtonProps extends Omit<UIButtonProps, 'children'> {
-  size?: 's' | 'm' | 'l' | 'xl' | 'xxl';
+  size?: 'small' | 'medium' | 'large' | 'xl' | 'xxl';
   shadow?: 'shadow1' | 'shadow2' | false;
 }
 
@@ -32,26 +32,26 @@ const IconButton = ({
     return Wrapped;
   }, [icon, iconSizeMemo]);
 
-  let variantShadow: IconButtonProps['shadow'] = false;
+  const variantShadow: IconButtonProps['shadow'] = useMemo(() => {
+    switch (props.variant) {
+      case 'tertiary':
+        return 'shadow1';
+      case 'primary':
+        return 'shadow2';
+      default:
+        return false;
+    }
+  }, [props.variant]);
 
-  switch (props.variant) {
-    case 'tertiary':
-      variantShadow = 'shadow1';
-      break;
-    case 'primary':
-      variantShadow = 'shadow2';
-      break;
-  }
   return (
     <UIButton
+      {...props}
       icon={iconForButton}
       style={[
-        // variantShadow && styles[variantShadow],
         !shadow ? variantShadow && styles[variantShadow] : styles[shadow],
         styles[size],
       ]}
       radius={radius}
-      {...props}
     />
   );
 };
@@ -65,15 +65,15 @@ const styles = StyleSheet.create({
   shadow2: {
     boxShadow: COLORS.shadow2,
   },
-  s: {
+  small: {
     width: 34,
     height: 34,
   },
-  m: {
+  medium: {
     width: 42,
     height: 42,
   },
-  l: {
+  large: {
     width: 46,
     height: 46,
   },
