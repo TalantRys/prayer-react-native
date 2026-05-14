@@ -1,3 +1,5 @@
+import { ChatSendButton } from '@features/comment';
+import { PrayButton } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
 import { COLORS, SPACING } from '@shared/styles';
@@ -26,7 +28,10 @@ import {
   UILoader,
   SubscribeButton,
   UILink,
-  IconButton,
+  BackButton,
+  PlusButton,
+  ExitButton,
+  CloseButton,
 } from '@shared/ui';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -121,98 +126,34 @@ export default function UiKit() {
         <UIText>Icon buttons</UIText>
         <View style={styles.flex}>
           <View>
-            <IconButton icon={Plus} />
-            <IconButton icon={Plus} state={'loading'} />
-            <IconButton icon={Plus} disabled={true} />
+            <PlusButton />
+            <PlusButton state={'loading'} />
+            <PlusButton disabled={true} />
           </View>
           <View>
-            <IconButton
-              icon={PaperAirplane}
-              shadow={false}
-              size={'xl'}
-              radius={'radius4'}
-            />
-            <IconButton
-              icon={PaperAirplane}
-              shadow={false}
-              size={'xl'}
-              radius={'radius4'}
-              state={'loading'}
-            />
-            <IconButton
-              icon={PaperAirplane}
-              shadow={false}
-              size={'xl'}
-              radius={'radius4'}
-              disabled={true}
-            />
+            <ChatSendButton />
+            <ChatSendButton state={'loading'} />
+            <ChatSendButton disabled={true} />
           </View>
           <View>
-            <IconButton
-              icon={PrayArms}
-              shadow={false}
-              size={'large'}
-              variant={'secondary'}
-            />
-            <IconButton
-              icon={PrayArms}
-              shadow={false}
-              size={'large'}
-              variant={'secondary'}
-              state={'loading'}
-            />
-            <IconButton
-              icon={PrayArms}
-              shadow={false}
-              size={'large'}
-              variant={'secondary'}
-              disabled={true}
-            />
+            <PrayButton />
+            <PrayButton state={'loading'} />
+            <PrayButton disabled={true} />
           </View>
           <View>
-            <IconButton icon={Back} size={'medium'} variant={'tertiary'} />
-            <IconButton
-              icon={Back}
-              size={'medium'}
-              variant={'tertiary'}
-              state={'loading'}
-            />
-            <IconButton
-              icon={Back}
-              size={'medium'}
-              variant={'tertiary'}
-              disabled={true}
-            />
+            <BackButton />
+            <BackButton state={'loading'} />
+            <BackButton disabled={true} />
           </View>
           <View>
-            <IconButton icon={Exit} size={'medium'} variant={'tertiary'} />
-            <IconButton
-              icon={Exit}
-              size={'medium'}
-              variant={'tertiary'}
-              state={'loading'}
-            />
-            <IconButton
-              icon={Exit}
-              size={'medium'}
-              variant={'tertiary'}
-              disabled={true}
-            />
+            <ExitButton />
+            <ExitButton state={'loading'} />
+            <ExitButton disabled={true} />
           </View>
           <View>
-            <IconButton icon={Close} size={'small'} variant={'secondary'} />
-            <IconButton
-              icon={Close}
-              size={'small'}
-              variant={'secondary'}
-              state={'loading'}
-            />
-            <IconButton
-              icon={Close}
-              size={'small'}
-              variant={'secondary'}
-              disabled={true}
-            />
+            <CloseButton />
+            <CloseButton state={'loading'} />
+            <CloseButton disabled={true} />
           </View>
         </View>
       </View>

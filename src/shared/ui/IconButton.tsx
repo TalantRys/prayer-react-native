@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import UIButton, { UIButtonProps } from './UIButton';
 
-interface IconButtonProps extends Omit<UIButtonProps, 'children'> {
+export interface IconButtonProps extends Omit<UIButtonProps, 'children'> {
   size?: 'small' | 'medium' | 'large' | 'xl' | 'xxl';
   shadow?: 'shadow1' | 'shadow2' | false;
 }
@@ -25,9 +25,9 @@ const IconButton = ({
     if (!icon) return undefined;
     const Wrapped: FC<SvgProps> = svgProps =>
       icon({
+        ...svgProps,
         width: iconSizeMemo,
         height: iconSizeMemo,
-        ...svgProps,
       });
     return Wrapped;
   }, [icon, iconSizeMemo]);

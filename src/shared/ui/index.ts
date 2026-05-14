@@ -5,6 +5,10 @@ import UILoader from './UILoader';
 import UILink from './UILink';
 import SubscribeButton from './SubscribeButton';
 import IconButton from './IconButton';
+import BackButton from './BackButton';
+import PlusButton from './PlusButton';
+import ExitButton from './ExitButton';
+import CloseButton from './CloseButton';
 
 export * from './icons';
 
@@ -16,4 +20,8 @@ export {
   SubscribeButton,
   UILink,
   IconButton,
+  BackButton,
+  PlusButton,
+  ExitButton,
+  CloseButton,
 };
