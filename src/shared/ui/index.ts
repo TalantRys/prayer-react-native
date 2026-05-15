@@ -1,25 +1,27 @@
+import UIText from './UIText';
+import UIView from './UIView';
+import UIButton from './UIButton';
+import UILoader from './UILoader';
+import UILink from './UILink';
+import SubscribeButton from './SubscribeButton';
+import IconButton from './IconButton';
+import BackButton from './BackButton';
+import PlusButton from './PlusButton';
+import ExitButton from './ExitButton';
+import CloseButton from './CloseButton';
+
+export * from './icons';
+
 export {
-  Arrow,
-  Back,
-  CheckSubscribe,
-  Check,
-  Close,
-  Exit,
-  EyeClosed,
-  EyeOpen,
-  LoadingLargeDark,
-  LoadingLargeWhite,
-  LoadingMediumDark,
-  LoadingMediumWhite,
-  MyDesk,
-  Nonetwork,
-  PaperAirplane,
-  Plus,
-  PrayArms,
-  Profile,
-  Search,
-  Sketch,
-  Subscribers,
-  Trash,
-  UsersDesks,
-} from './icons';
+  UIText,
+  UIView,
+  UIButton,
+  UILoader,
+  SubscribeButton,
+  UILink,
+  IconButton,
+  BackButton,
+  PlusButton,
+  ExitButton,
+  CloseButton,
+};

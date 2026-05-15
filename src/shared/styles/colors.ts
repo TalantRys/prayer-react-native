@@ -1,4 +1,5 @@
 export const COLORS = {
+  bgColor: '#fcfcfc',
   primary: {
     800: '#2a2a2a',
     700: '#696969',

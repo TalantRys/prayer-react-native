@@ -14,18 +14,18 @@ export function createTypography(
   };
 }
 
-export const TYPOGRAPHY= {
+export const TYPOGRAPHY = {
   title1Bold: createTypography(28, 'Bold'),
 
   title2SemiBold: createTypography(28, 'SemiBold'),
 
-  headline1Semibold: createTypography(20, 'Semibold'),
+  headline1Semibold: createTypography(20, 'SemiBold'),
 
   headline2Medium: createTypography(18, 'Medium'),
 
   headline3Regular: createTypography(18, 'Regular'),
 
-  headline4Semibold: createTypography(16, 'Semibold'),
+  headline4Semibold: createTypography(16, 'SemiBold'),
 
   body1Medium: createTypography(16, 'Medium'),
 
