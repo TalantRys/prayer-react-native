@@ -2,36 +2,37 @@ import { ChatSendButton } from '@features/comment';
 import { PrayButton } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
-import { COLORS, SPACING } from '@shared/styles';
+import { COLORS, RADIUS, SPACING } from '@shared/styles';
 import {
   Arrow,
   Back,
+  BackButton,
   Check,
   CheckSubscribe,
   Close,
+  CloseButton,
   Exit,
+  ExitButton,
   EyeClosed,
   EyeOpen,
+  LongPress,
   MyDesk,
   Nonetwork,
   PaperAirplane,
   Plus,
+  PlusButton,
   PrayArms,
   Profile,
   Search,
   Sketch,
-  Subscribers,
-  UIText,
-  Trash,
-  UsersDesks,
-  UIButton,
-  UILoader,
   SubscribeButton,
+  Subscribers,
+  Trash,
+  UIButton,
   UILink,
-  BackButton,
-  PlusButton,
-  ExitButton,
-  CloseButton,
+  UILoader,
+  UIText,
+  UsersDesks,
 } from '@shared/ui';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -64,11 +65,26 @@ export const styles = StyleSheet.create({
   text: {
     color: COLORS.primary[700],
   },
+  longTapEdit: {
+    gap: 10,
+    alignItems: 'flex-start',
+    paddingVertical: SPACING.space2,
+    paddingHorizontal: SPACING.space4,
+    borderRadius: RADIUS.radius5,
+    backgroundColor: COLORS.primary[100],
+  },
 });
 
 export default function UiKit() {
   const [isSubscribed, setIsSubscribed] = useState(true);
   const handleSubscribed = () => setIsSubscribed(state => !state);
+
+  const [fieldValue, setFieldValue] = useState('For family');
+
+  function testFieldChange(value: string) {
+    setFieldValue(value);
+    console.log('value', fieldValue);
+  }
 
   return (
     <ScrollView style={styles.main}>
@@ -155,6 +171,18 @@ export default function UiKit() {
             <CloseButton state={'loading'} />
             <CloseButton disabled={true} />
           </View>
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Long tap edit</UIText>
+        <View style={{ backgroundColor: COLORS.primary[400], padding: 10 }}>
+          <LongPress>
+            <LongPress.Wrapper style={styles.longTapEdit}>
+              <LongPress.Field
+                value={fieldValue}
+                onFieldChange={testFieldChange}
+              />
+            </LongPress.Wrapper>
+          </LongPress>
         </View>
       </View>
 
