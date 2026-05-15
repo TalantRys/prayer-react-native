@@ -75,13 +75,13 @@ export default function UiKit() {
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
 
-        <UIText>Primary</UIText>
+        <UIText variant={'headline1Semibold'}>Primary</UIText>
         <UIButton>Confirm</UIButton>
         <UIButton state={'loading'}>Confirm</UIButton>
         <UIButton disabled>Confirm</UIButton>
         <UIButton state={'exit'}>Confirm</UIButton>
 
-        <UIText>Secondary</UIText>
+        <UIText variant={'headline1Semibold'}>Secondary</UIText>
         <UIButton variant={'secondary'}>Follow</UIButton>
         <UIButton variant={'secondary'} state={'loading'}>
           Follow
@@ -90,7 +90,7 @@ export default function UiKit() {
           Follow
         </UIButton>
 
-        <UIText>Subscribe button</UIText>
+        <UIText variant={'headline1Semibold'}>Subscribe button</UIText>
         <SubscribeButton subscribed={isSubscribed} onPress={handleSubscribed} />
         <SubscribeButton
           subscribed={isSubscribed}
@@ -117,13 +117,13 @@ export default function UiKit() {
           disabled
         />
 
-        <UIText>Text button</UIText>
+        <UIText variant={'headline1Semibold'}>Text button</UIText>
         <UILink screen={AppRoutes.LogIn}>Log in</UILink>
         <UILink screen={AppRoutes.LogIn} disabled={true}>
           Log in
         </UILink>
 
-        <UIText>Icon buttons</UIText>
+        <UIText variant={'headline1Semibold'}>Icon buttons</UIText>
         <View style={styles.flex}>
           <View>
             <PlusButton />
