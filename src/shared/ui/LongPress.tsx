@@ -53,7 +53,7 @@ const Wrapper = ({ children, ...props }: PressableProps) => {
 };
 
 interface FieldProps extends TextInputProps {
-  onFieldChange: (value: string) => void;
+  onFieldChange?: (value: string) => void;
 }
 const Field = ({ value, onFieldChange, style, ...props }: FieldProps) => {
   const { edit, setEdit } = useLongPressContext();

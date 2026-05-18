@@ -1,5 +1,5 @@
 import { ChatSendButton } from '@features/comment';
-import { PrayButton } from '@features/prayer';
+import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
 import { COLORS, RADIUS, SPACING } from '@shared/styles';
@@ -183,6 +183,22 @@ export default function UiKit() {
               />
             </LongPress.Wrapper>
           </LongPress>
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Prayer cards</UIText>
+        <View style={styles.Block}>
+          <PrayerCard
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+          />
+          <PrayerCard
+            color={'yellow'}
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+            showButton={false}
+          />
+          <PrayerCard
+            color={'orange'}
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+          />
         </View>
       </View>
 
