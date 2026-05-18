@@ -5,15 +5,19 @@ import { cards } from '@shared/styles';
 export type InjectedWrapperPropsType = ComponentProps<typeof LongPress.Wrapper>;
 export type InjectedFieldType = { Field?: typeof LongPress.Field };
 
+type GetWrapperProps<P> =
+  | InjectedWrapperPropsType
+  | ((props: P) => InjectedWrapperPropsType);
+
 export default function withCardWrapper<P>(
   Element: ComponentType<P & InjectedFieldType>,
-  wrapperProps?: InjectedWrapperPropsType,
+  getWrapperProps: GetWrapperProps<P>,
 ) {
   return (props: P) => {
-    const wrapperStyle = (pressed: boolean) =>
-      typeof wrapperProps?.style === 'function'
-        ? wrapperProps?.style({ pressed })
-        : wrapperProps?.style;
+    const { style, ...wrapperProps } =
+      typeof getWrapperProps === 'function'
+        ? getWrapperProps(props)
+        : getWrapperProps;
 
     const field: typeof LongPress.Field = fieldProps => (
       <LongPress.Field {...fieldProps} />
@@ -22,9 +26,9 @@ export default function withCardWrapper<P>(
       <LongPress>
         <LongPress.Wrapper
           {...wrapperProps}
-          style={({ pressed }) => [
+          style={state => [
             cards.wrapper,
-            wrapperStyle && wrapperStyle(pressed),
+            typeof style === 'function' ? style(state) : style,
           ]}
         >
           <Element {...props} Field={field} />

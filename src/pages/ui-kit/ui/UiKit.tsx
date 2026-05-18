@@ -1,4 +1,5 @@
 import { ChatSendButton } from '@features/comment';
+import { Desk } from '@features/desk';
 import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
@@ -199,6 +200,12 @@ export default function UiKit() {
             color={'orange'}
             data={{ title: 'For family', members: 100, complete: 1000 }}
           />
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Desk cards</UIText>
+        <View style={styles.Block}>
+          <Desk deskTitle={'Larisa’s desk'} />
+          <Desk deskTitle={'Larisa’s desk'} disabled={true} />
         </View>
       </View>
 
