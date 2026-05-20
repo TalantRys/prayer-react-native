@@ -15,7 +15,7 @@ type PrayerDataType = {
   complete: number;
 };
 
-interface PrayerCardProps extends InjectedFieldType {
+interface PrayerCardProps {
   color?: keyof typeof COLORS.card;
   showButton?: boolean;
   data: PrayerDataType;
@@ -25,12 +25,16 @@ const wrapperProps: InjectedWrapperPropsType = {
   style: ({ pressed }) => [pressed && styles.pressed],
 };
 
+const onPrayerCardDelete = () => {
+  console.log('Card deleted');
+};
+
 const PrayerCard = ({
   color = 'blue',
   data,
   showButton = true,
   Field,
-}: PrayerCardProps) => {
+}: PrayerCardProps & InjectedFieldType) => {
   const [title, setTitle] = useState(data.title);
 
   const memoizedColor = useMemo(
@@ -74,4 +78,4 @@ const PrayerCard = ({
   );
 };
 
-export default withCardWrapper(PrayerCard, wrapperProps);
+export default withCardWrapper(PrayerCard, wrapperProps, onPrayerCardDelete);

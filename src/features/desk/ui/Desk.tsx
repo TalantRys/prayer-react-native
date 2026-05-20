@@ -3,12 +3,20 @@ import { InjectedFieldType } from '@shared/ui/withCardWrapper';
 import React, { useState } from 'react';
 import { styles } from './Desk.styles';
 
-interface DeskProps extends InjectedFieldType {
+interface DeskProps {
   deskTitle: string;
   disabled?: boolean;
 }
 
-const Desk = ({ deskTitle, disabled, Field }: DeskProps) => {
+const onDeskDelete = () => {
+  console.log('Desk deleted');
+};
+
+const Desk = ({
+  deskTitle,
+  disabled,
+  Field,
+}: DeskProps & InjectedFieldType) => {
   const [title, setTitle] = useState(deskTitle);
 
   return (
@@ -23,7 +31,11 @@ const Desk = ({ deskTitle, disabled, Field }: DeskProps) => {
   );
 };
 
-export default withCardWrapper(Desk, ({ disabled }) => ({
-  disabled,
-  style: ({ pressed }) => [pressed && styles.pressed],
-}));
+export default withCardWrapper(
+  Desk,
+  ({ disabled }) => ({
+    disabled,
+    style: ({ pressed }) => [pressed && styles.pressed],
+  }),
+  onDeskDelete,
+);
