@@ -1,41 +1,30 @@
-import { withCardWrapper } from '@shared/ui';
-import { InjectedFieldType } from '@shared/ui/withCardWrapper';
+import { LongPress } from '@shared/ui';
 import React, { useState } from 'react';
 import { styles } from './Desk.styles';
 
 interface DeskProps {
   deskTitle: string;
   disabled?: boolean;
+  onDeskDelete: () => void;
 }
-
-const onDeskDelete = () => {
-  console.log('Desk deleted');
-};
-
-const Desk = ({
-  deskTitle,
-  disabled,
-  Field,
-}: DeskProps & InjectedFieldType) => {
+const Desk = ({ deskTitle, disabled, onDeskDelete }: DeskProps) => {
   const [title, setTitle] = useState(deskTitle);
-
   return (
-    Field && (
-      <Field
-        value={title}
-        onFieldChange={setTitle}
-        maxLength={20}
-        style={[styles.field, disabled && styles.disabled]}
-      />
-    )
+    <LongPress>
+      <LongPress.Wrapper
+        disabled={disabled}
+        onCardDelete={onDeskDelete}
+        style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
+      >
+        <LongPress.Field
+          value={title}
+          onFieldChange={setTitle}
+          maxLength={20}
+          style={[styles.field, disabled && styles.disabled]}
+        />
+      </LongPress.Wrapper>
+    </LongPress>
   );
 };
 
-export default withCardWrapper(
-  Desk,
-  ({ disabled }) => ({
-    disabled,
-    style: ({ pressed }) => [pressed && styles.pressed],
-  }),
-  onDeskDelete,
-);
+export default Desk;

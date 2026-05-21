@@ -74,6 +74,10 @@ export const styles = StyleSheet.create({
     borderRadius: RADIUS.radius5,
     backgroundColor: COLORS.primary[100],
   },
+  longTapActionDelete: {
+    borderTopRightRadius: RADIUS.radius5,
+    borderBottomRightRadius: RADIUS.radius5,
+  },
 });
 
 export default function UiKit() {
@@ -85,6 +89,10 @@ export default function UiKit() {
   function testFieldChange(value: string) {
     setFieldValue(value);
     console.log('value', fieldValue);
+  }
+
+  function testCardDelete(id: number) {
+    console.log(`Card ${id} deleted`);
   }
 
   return (
@@ -177,7 +185,11 @@ export default function UiKit() {
         <UIText variant={'headline1Semibold'}>Long tap edit</UIText>
         <View style={{ backgroundColor: COLORS.primary[400], padding: 10 }}>
           <LongPress>
-            <LongPress.Wrapper style={styles.longTapEdit}>
+            <LongPress.Wrapper
+              style={styles.longTapEdit}
+              swipeActionStyle={styles.longTapActionDelete}
+              onCardDelete={() => testCardDelete(1)}
+            >
               <LongPress.Field
                 value={fieldValue}
                 onFieldChange={testFieldChange}
@@ -190,22 +202,32 @@ export default function UiKit() {
         <View style={styles.Block}>
           <PrayerCard
             data={{ title: 'For family', members: 100, complete: 1000 }}
+            onPrayerCardDelete={() => testCardDelete(1)}
           />
           <PrayerCard
             color={'yellow'}
             data={{ title: 'For family', members: 100, complete: 1000 }}
             showButton={false}
+            onPrayerCardDelete={() => testCardDelete(2)}
           />
           <PrayerCard
             color={'orange'}
             data={{ title: 'For family', members: 100, complete: 1000 }}
+            onPrayerCardDelete={() => testCardDelete(3)}
           />
         </View>
 
         <UIText variant={'headline1Semibold'}>Desk cards</UIText>
         <View style={styles.Block}>
-          <Desk deskTitle={'Larisa’s desk'} />
-          <Desk deskTitle={'Larisa’s desk'} disabled={true} />
+          <Desk
+            deskTitle={'Larisa’s desk'}
+            onDeskDelete={() => testCardDelete(4)}
+          />
+          <Desk
+            onDeskDelete={() => testCardDelete(5)}
+            deskTitle={'Larisa’s desk'}
+            disabled={true}
+          />
         </View>
       </View>
 

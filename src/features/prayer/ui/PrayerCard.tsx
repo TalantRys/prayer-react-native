@@ -1,9 +1,5 @@
 import { COLORS } from '@shared/styles';
-import { UIText, withCardWrapper } from '@shared/ui';
-import {
-  InjectedFieldType,
-  InjectedWrapperPropsType,
-} from '@shared/ui/withCardWrapper';
+import { LongPress, UIText } from '@shared/ui';
 import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import PrayButton from './PrayButton';
@@ -19,22 +15,15 @@ interface PrayerCardProps {
   color?: keyof typeof COLORS.card;
   showButton?: boolean;
   data: PrayerDataType;
+  onPrayerCardDelete: () => void;
 }
-
-const wrapperProps: InjectedWrapperPropsType = {
-  style: ({ pressed }) => [pressed && styles.pressed],
-};
-
-const onPrayerCardDelete = () => {
-  console.log('Card deleted');
-};
 
 const PrayerCard = ({
   color = 'blue',
   data,
   showButton = true,
-  Field,
-}: PrayerCardProps & InjectedFieldType) => {
+  onPrayerCardDelete,
+}: PrayerCardProps) => {
   const [title, setTitle] = useState(data.title);
 
   const memoizedColor = useMemo(
@@ -47,35 +36,38 @@ const PrayerCard = ({
   const members = data.members > 99 ? '99+' : data.members;
   const complete = data.complete > 999 ? '999+' : data.complete;
   return (
-    <>
-      <View style={[memoizedColor, styles.icon]} />
-      <View style={styles.content}>
-        {Field && (
-          <Field
+    <LongPress>
+      <LongPress.Wrapper
+        onCardDelete={onPrayerCardDelete}
+        style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
+      >
+        <View style={[memoizedColor, styles.icon]} />
+        <View style={styles.content}>
+          <LongPress.Field
             style={styles.field}
             value={title}
             onFieldChange={setTitle}
             maxLength={20}
           />
-        )}
-        <View style={styles.info}>
-          <UIText variant={'body4Regular'}>
-            Members{' '}
-            <UIText style={styles.info__stats} variant={'body3Bold'}>
-              {members || 0}
+          <View style={styles.info}>
+            <UIText variant={'body4Regular'}>
+              Members{' '}
+              <UIText style={styles.info__stats} variant={'body3Bold'}>
+                {members || 0}
+              </UIText>
             </UIText>
-          </UIText>
-          <UIText variant={'body4Regular'}>
-            Complete{' '}
-            <UIText style={styles.info__stats} variant={'body3Bold'}>
-              {complete || 0}
+            <UIText variant={'body4Regular'}>
+              Complete{' '}
+              <UIText style={styles.info__stats} variant={'body3Bold'}>
+                {complete || 0}
+              </UIText>
             </UIText>
-          </UIText>
+          </View>
         </View>
-      </View>
-      {showButton && <PrayButton style={styles.button} />}
-    </>
+        {showButton && <PrayButton style={styles.button} />}
+      </LongPress.Wrapper>
+    </LongPress>
   );
 };
 
-export default withCardWrapper(PrayerCard, wrapperProps, onPrayerCardDelete);
+export default PrayerCard;

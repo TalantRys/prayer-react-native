@@ -1,4 +1,4 @@
-import { COLORS, TYPOGRAPHY } from '@shared/styles';
+import { cards, COLORS, TYPOGRAPHY } from '@shared/styles';
 import React, {
   createContext,
   PropsWithChildren,
@@ -14,7 +14,12 @@ import {
   Text,
   TextInput,
   TextInputProps,
+  TouchableOpacity,
+  TouchableOpacityProps,
 } from 'react-native';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Reanimated from 'react-native-reanimated';
+import { Trash } from './icons';
 
 type LongPressContextType = {
   edit: boolean;
@@ -42,19 +47,61 @@ const LongPress = ({ children }: PropsWithChildren) => {
   );
 };
 
-const Wrapper = ({ children, ...props }: PressableProps) => {
-  const { setEdit } = useLongPressContext();
+interface WrapperProps extends PressableProps {
+  onCardDelete: () => void;
+  swipeActionStyle?: TouchableOpacityProps['style'];
+}
+
+const Wrapper = ({
+  children,
+  swipeActionStyle,
+  onCardDelete,
+  ...props
+}: WrapperProps) => {
+  const { edit, setEdit } = useLongPressContext();
 
   return (
-    <Pressable {...props} onLongPress={() => setEdit(true)}>
-      {children}
-    </Pressable>
+    <ReanimatedSwipeable
+      enabled={!edit}
+      friction={2}
+      overshootRight={false}
+      enableTrackpadTwoFingerGesture
+      containerStyle={[cards.swipeable]}
+      renderRightActions={() => (
+        <RightAction
+          swipeActionStyle={swipeActionStyle}
+          onCardDelete={onCardDelete}
+        />
+      )}
+    >
+      <Pressable {...props} onLongPress={() => setEdit(true)}>
+        {children}
+      </Pressable>
+    </ReanimatedSwipeable>
   );
 };
+
+function RightAction({
+  onCardDelete,
+  swipeActionStyle,
+}: Pick<WrapperProps, 'swipeActionStyle' | 'onCardDelete'>) {
+  return (
+    <Reanimated.View style={[cards.rightActionView]}>
+      <TouchableOpacity
+        activeOpacity={0.7}
+        onPress={onCardDelete}
+        style={[cards.rightAction, swipeActionStyle]}
+      >
+        <Trash width={20} height={20} style={cards.rightActionIcon} />
+      </TouchableOpacity>
+    </Reanimated.View>
+  );
+}
 
 interface FieldProps extends TextInputProps {
   onFieldChange?: (value: string) => void;
 }
+
 const Field = ({ value, onFieldChange, style, ...props }: FieldProps) => {
   const { edit, setEdit } = useLongPressContext();
 
