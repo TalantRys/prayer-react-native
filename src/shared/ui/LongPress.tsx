@@ -8,8 +8,10 @@ import React, {
   useState,
 } from 'react';
 import {
+  Platform,
   Pressable,
   PressableProps,
+  StatusBar,
   StyleProp,
   StyleSheet,
   Text,
@@ -100,9 +102,13 @@ const Wrapper = ({
   }, [children, edit, highlightStyle, setContent, setWrapperStyle, style]);
 
   const handleLongPress: PressableProps['onLongPress'] = event => {
+    const statusBarHeight = StatusBar.currentHeight || 0;
     containerRef.current?.measureInWindow((x, y, width, height) => {
+      // Apply the offset ONLY on Android
+      const correctedY = Platform.OS === 'android' ? y + statusBarHeight : y;
+
       setPlaceholderHeight(height);
-      setLayout({ x, y, width, height });
+      setLayout({ x, y: correctedY, width, height });
       setEdit(true);
     });
     onLongPress?.(event);
