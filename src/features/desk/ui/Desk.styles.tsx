@@ -8,6 +8,9 @@ export const styles = StyleSheet.create({
   pressed: {
     backgroundColor: COLORS.primary[300],
   },
+  highlight: {
+    boxShadow: COLORS.shadow2,
+  },
   disabled: {
     color: COLORS.primary[400],
   },

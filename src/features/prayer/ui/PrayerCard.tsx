@@ -39,6 +39,7 @@ const PrayerCard = ({
     <LongPress>
       <LongPress.Wrapper
         onCardDelete={onPrayerCardDelete}
+        highlightStyle={styles.highlight}
         style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
       >
         <View style={[memoizedColor, styles.icon]} />

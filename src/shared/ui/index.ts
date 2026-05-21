@@ -9,6 +9,7 @@ import BackButton from './BackButton';
 import PlusButton from './PlusButton';
 import ExitButton from './ExitButton';
 import CloseButton from './CloseButton';
+import Highlight from './Highlight';
 import LongPress from './LongPress';
 
 export * from './icons';
@@ -25,5 +26,6 @@ export {
   PlusButton,
   ExitButton,
   CloseButton,
+  Highlight,
   LongPress,
 };

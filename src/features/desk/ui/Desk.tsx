@@ -14,6 +14,7 @@ const Desk = ({ deskTitle, disabled, onDeskDelete }: DeskProps) => {
       <LongPress.Wrapper
         disabled={disabled}
         onCardDelete={onDeskDelete}
+        highlightStyle={styles.highlight}
         style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
       >
         <LongPress.Field
