@@ -1,3 +1,4 @@
 import PrayButton from './PrayButton';
+import PrayerCard from './PrayerCard';
 
-export { PrayButton };
+export { PrayButton, PrayerCard };

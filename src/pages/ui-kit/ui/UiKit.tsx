@@ -1,37 +1,39 @@
 import { ChatSendButton } from '@features/comment';
-import { PrayButton } from '@features/prayer';
+import { Desk } from '@features/desk';
+import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
-import { COLORS, SPACING } from '@shared/styles';
+import { COLORS, RADIUS, SPACING } from '@shared/styles';
 import {
   Arrow,
   Back,
+  BackButton,
   Check,
   CheckSubscribe,
   Close,
+  CloseButton,
   Exit,
+  ExitButton,
   EyeClosed,
   EyeOpen,
+  LongPress,
   MyDesk,
   Nonetwork,
   PaperAirplane,
   Plus,
+  PlusButton,
   PrayArms,
   Profile,
   Search,
   Sketch,
-  Subscribers,
-  UIText,
-  Trash,
-  UsersDesks,
-  UIButton,
-  UILoader,
   SubscribeButton,
+  Subscribers,
+  Trash,
+  UIButton,
   UILink,
-  BackButton,
-  PlusButton,
-  ExitButton,
-  CloseButton,
+  UILoader,
+  UIText,
+  UsersDesks,
 } from '@shared/ui';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -64,24 +66,47 @@ export const styles = StyleSheet.create({
   text: {
     color: COLORS.primary[700],
   },
+  longTapEdit: {
+    gap: 10,
+    alignItems: 'flex-start',
+    paddingVertical: SPACING.space2,
+    paddingHorizontal: SPACING.space4,
+    borderRadius: RADIUS.radius5,
+    backgroundColor: COLORS.primary[100],
+  },
+  longTapActionDelete: {
+    borderTopRightRadius: RADIUS.radius5,
+    borderBottomRightRadius: RADIUS.radius5,
+  },
 });
 
 export default function UiKit() {
   const [isSubscribed, setIsSubscribed] = useState(true);
   const handleSubscribed = () => setIsSubscribed(state => !state);
 
+  const [fieldValue, setFieldValue] = useState('For family');
+
+  function testFieldChange(value: string) {
+    setFieldValue(value);
+    console.log('value', fieldValue);
+  }
+
+  function testCardDelete(id: number) {
+    console.log(`Card ${id} deleted`);
+  }
+
   return (
     <ScrollView style={styles.main}>
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
 
-        <UIText>Primary</UIText>
+        <UIText variant={'headline1Semibold'}>Primary</UIText>
         <UIButton>Confirm</UIButton>
         <UIButton state={'loading'}>Confirm</UIButton>
         <UIButton disabled>Confirm</UIButton>
         <UIButton state={'exit'}>Confirm</UIButton>
 
-        <UIText>Secondary</UIText>
+        <UIText variant={'headline1Semibold'}>Secondary</UIText>
         <UIButton variant={'secondary'}>Follow</UIButton>
         <UIButton variant={'secondary'} state={'loading'}>
           Follow
@@ -90,7 +115,7 @@ export default function UiKit() {
           Follow
         </UIButton>
 
-        <UIText>Subscribe button</UIText>
+        <UIText variant={'headline1Semibold'}>Subscribe button</UIText>
         <SubscribeButton subscribed={isSubscribed} onPress={handleSubscribed} />
         <SubscribeButton
           subscribed={isSubscribed}
@@ -117,13 +142,13 @@ export default function UiKit() {
           disabled
         />
 
-        <UIText>Text button</UIText>
+        <UIText variant={'headline1Semibold'}>Text button</UIText>
         <UILink screen={AppRoutes.LogIn}>Log in</UILink>
         <UILink screen={AppRoutes.LogIn} disabled={true}>
           Log in
         </UILink>
 
-        <UIText>Icon buttons</UIText>
+        <UIText variant={'headline1Semibold'}>Icon buttons</UIText>
         <View style={styles.flex}>
           <View>
             <PlusButton />
@@ -155,6 +180,54 @@ export default function UiKit() {
             <CloseButton state={'loading'} />
             <CloseButton disabled={true} />
           </View>
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Long tap edit</UIText>
+        <View style={{ backgroundColor: COLORS.primary[400], padding: 10 }}>
+          <LongPress>
+            <LongPress.Wrapper
+              style={styles.longTapEdit}
+              swipeActionStyle={styles.longTapActionDelete}
+              onCardDelete={() => testCardDelete(1)}
+            >
+              <LongPress.Field
+                value={fieldValue}
+                onFieldChange={testFieldChange}
+              />
+            </LongPress.Wrapper>
+          </LongPress>
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Prayer cards</UIText>
+        <View style={styles.Block}>
+          <PrayerCard
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+            onPrayerCardDelete={() => testCardDelete(1)}
+          />
+          <PrayerCard
+            color={'yellow'}
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+            showButton={false}
+            onPrayerCardDelete={() => testCardDelete(2)}
+          />
+          <PrayerCard
+            color={'orange'}
+            data={{ title: 'For family', members: 100, complete: 1000 }}
+            onPrayerCardDelete={() => testCardDelete(3)}
+          />
+        </View>
+
+        <UIText variant={'headline1Semibold'}>Desk cards</UIText>
+        <View style={styles.Block}>
+          <Desk
+            deskTitle={'Larisa’s desk'}
+            onDeskDelete={() => testCardDelete(4)}
+          />
+          <Desk
+            onDeskDelete={() => testCardDelete(5)}
+            deskTitle={'Larisa’s desk'}
+            disabled={true}
+          />
         </View>
       </View>
 

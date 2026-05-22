@@ -74,7 +74,6 @@ const UIButton = ({
           },
           isDisabled && {
             backgroundColor: ButtonState.disabled,
-            pointerEvents: 'none',
           },
           styles.root,
           typeof style === 'function' ? style({ pressed }) : style,
@@ -89,7 +88,7 @@ const UIButton = ({
     });
 
   return (
-    <Pressable {...props} style={styleMemo}>
+    <Pressable {...props} disabled={isDisabled} style={styleMemo}>
       {state === 'loading' ? (
         <UILoader
           size={'medium'}
