@@ -1,4 +1,4 @@
-import { ChatSendButton } from '@features/comment';
+import { ChatSendButton, CommentInput } from '@features/comment';
 import { Desk } from '@features/desk';
 import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
@@ -30,6 +30,7 @@ import {
   Subscribers,
   Trash,
   UIButton,
+  UIInput,
   UILink,
   UILoader,
   UIText,
@@ -95,6 +96,9 @@ export default function UiKit() {
     console.log(`Card ${id} deleted`);
   }
 
+  function testCommentSubmit() {
+    console.log('Comment submitted');
+  }
   return (
     <ScrollView style={styles.main}>
       <View style={styles.Block}>
@@ -197,8 +201,101 @@ export default function UiKit() {
             </LongPress.Wrapper>
           </LongPress>
         </View>
+      </View>
 
-        <UIText variant={'headline1Semibold'}>Prayer cards</UIText>
+      <View style={styles.Block}>
+        <HeaderTitle style={styles.Title}>Inputs</HeaderTitle>
+
+        <UIText variant={'headline1Semibold'}>Inputs text</UIText>
+
+        <UIInput label={'Email'} placeholder={'Enter your e-mail'} />
+        <UIInput
+          label={'Email'}
+          placeholder={'Enter your e-mail'}
+          value={'example@example.com'}
+        />
+        <UIInput
+          label={'Email'}
+          placeholder={'Enter your e-mail'}
+          value={'example@example.com'}
+          disabled
+        />
+        <UIInput
+          label={'Email'}
+          placeholder={'Enter your e-mail'}
+          value={'example@example.com'}
+          status={'success'}
+        />
+        <UIInput
+          label={'Email'}
+          placeholder={'Enter your e-mail'}
+          value={'example@example.com'}
+          status={'error'}
+          error={'Enter correct e-mail'}
+        />
+
+        <UIText variant={'headline1Semibold'}>Inputs password</UIText>
+
+        <UIInput
+          label={'Password'}
+          placeholder={'Enter your password'}
+          isPassword={true}
+        />
+        <UIInput
+          label={'Password'}
+          placeholder={'Enter your password'}
+          isPassword={true}
+          value={'342!#AORwe131231wedw'}
+        />
+        <UIInput
+          label={'Password'}
+          placeholder={'Enter your password'}
+          isPassword={true}
+          value={'342!#AORwe131231wedw'}
+          disabled
+        />
+        <UIInput
+          label={'Password'}
+          placeholder={'Enter your password'}
+          isPassword={true}
+          value={'342!#AORwe131231wedw'}
+          status={'success'}
+        />
+        <UIInput
+          label={'Password'}
+          placeholder={'Enter your password'}
+          isPassword={true}
+          value={'342!#AORwe131231wedw'}
+          status={'error'}
+          error={'Password field must be at leat 5 characters'}
+        />
+
+        <UIText variant={'headline1Semibold'}>Inputs comment</UIText>
+
+        <CommentInput onSubmit={testCommentSubmit} />
+        <CommentInput value={'Hello world'} onSubmit={testCommentSubmit} />
+        <CommentInput
+          disabled
+          value={'Hello world'}
+          onSubmit={testCommentSubmit}
+        />
+
+        <UIText variant={'headline1Semibold'}>Input without label</UIText>
+
+        <UIInput placeholder={'Enter titile of prayer'} />
+        <UIInput
+          placeholder={'Enter titile of prayer'}
+          value={'Pray for money'}
+        />
+        <UIInput
+          placeholder={'Enter titile of prayer'}
+          value={'Pray for money'}
+          disabled
+        />
+      </View>
+
+      <View style={styles.Block}>
+        <HeaderTitle style={styles.Title}>Prayer cards</HeaderTitle>
         <View style={styles.Block}>
           <PrayerCard
             data={{ title: 'For family', members: 100, complete: 1000 }}
@@ -217,7 +314,7 @@ export default function UiKit() {
           />
         </View>
 
-        <UIText variant={'headline1Semibold'}>Desk cards</UIText>
+        <HeaderTitle style={styles.Title}>Desk cards</HeaderTitle>
         <View style={styles.Block}>
           <Desk
             deskTitle={'Larisa’s desk'}

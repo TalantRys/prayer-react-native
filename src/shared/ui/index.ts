@@ -3,6 +3,7 @@ import UIView from './UIView';
 import UIButton from './UIButton';
 import UILoader from './UILoader';
 import UILink from './UILink';
+import UIInput from './UIInput';
 import SubscribeButton from './SubscribeButton';
 import IconButton from './IconButton';
 import BackButton from './BackButton';
@@ -19,8 +20,9 @@ export {
   UIView,
   UIButton,
   UILoader,
-  SubscribeButton,
   UILink,
+  UIInput,
+  SubscribeButton,
   IconButton,
   BackButton,
   PlusButton,
