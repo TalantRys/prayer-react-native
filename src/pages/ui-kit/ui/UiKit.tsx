@@ -3,7 +3,7 @@ import { Desk } from '@features/desk';
 import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
-import { COLORS, RADIUS, SPACING } from '@shared/styles';
+import { COLORS, RADIUS } from '@shared/styles';
 import {
   Arrow,
   Back,
@@ -38,54 +38,14 @@ import {
 } from '@shared/ui';
 import { useCustomHighlightContext } from '@shared/ui/CustomHighlightProvider';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import {
   HighlightableElement,
   HighlightOverlay,
 } from 'react-native-highlight-overlay';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { UIKIT_DATA } from '../model';
-
-export const styles = StyleSheet.create({
-  main: {
-    padding: 20,
-  },
-  Title: {
-    fontSize: 40,
-    marginBottom: SPACING.space5,
-  },
-  Block: {
-    marginBottom: SPACING.space8,
-    gap: 10,
-  },
-  Typography: {
-    marginBottom: SPACING.space8,
-  },
-  flex: {
-    flex: 1,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 5,
-  },
-  Icons: {
-    marginBottom: SPACING.space3,
-    backgroundColor: COLORS.primary[500],
-  },
-  text: {
-    color: COLORS.primary[700],
-  },
-  longTapEdit: {
-    gap: 10,
-    alignItems: 'flex-start',
-    paddingVertical: SPACING.space2,
-    paddingHorizontal: SPACING.space4,
-    borderRadius: RADIUS.radius5,
-    backgroundColor: COLORS.primary[100],
-  },
-  longTapActionDelete: {
-    borderTopRightRadius: RADIUS.radius5,
-    borderBottomRightRadius: RADIUS.radius5,
-  },
-});
+import { styles } from './UiKit.styles';
 
 export default function UiKit() {
   const { highlightId, setHighlightId } = useCustomHighlightContext();
@@ -107,7 +67,10 @@ export default function UiKit() {
     console.log('Comment submitted');
   }
   return (
-    <ScrollView contentContainerStyle={styles.main}>
+    <KeyboardAwareScrollView
+      bottomOffset={60}
+      contentContainerStyle={styles.main}
+    >
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
 
@@ -403,6 +366,6 @@ export default function UiKit() {
         highlightedElementId={highlightId}
         onDismiss={() => setHighlightId(null)}
       />
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }
