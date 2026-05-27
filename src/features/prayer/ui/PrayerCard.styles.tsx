@@ -8,9 +8,6 @@ export const styles = StyleSheet.create({
   pressed: {
     boxShadow: COLORS.shadow2,
   },
-  highlight: {
-    boxShadow: COLORS.shadow2,
-  },
   icon: {
     width: 24,
     height: 47,

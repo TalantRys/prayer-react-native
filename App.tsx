@@ -3,6 +3,7 @@ import { DefaultTheme, Theme } from '@react-navigation/native';
 import { COLORS } from '@shared/styles';
 import { StatusBar } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const MyTheme: Theme = {
@@ -21,7 +22,9 @@ function App() {
     <SafeAreaProvider>
       <StatusBar barStyle={'dark-content'} />
       <GestureHandlerRootView>
-        <Navigation theme={MyTheme} />
+        <KeyboardProvider>
+          <Navigation theme={MyTheme} />
+        </KeyboardProvider>
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );

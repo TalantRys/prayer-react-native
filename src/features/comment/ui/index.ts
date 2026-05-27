@@ -1,3 +1,4 @@
 import ChatSendButton from './ChatSendButton';
+import CommentInput from './CommentInput';
 
-export { ChatSendButton };
+export { ChatSendButton, CommentInput };

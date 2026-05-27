@@ -12,6 +12,7 @@ type PrayerDataType = {
 };
 
 interface PrayerCardProps {
+  id?: string;
   color?: keyof typeof COLORS.card;
   showButton?: boolean;
   data: PrayerDataType;
@@ -19,6 +20,7 @@ interface PrayerCardProps {
 }
 
 const PrayerCard = ({
+  id,
   color = 'blue',
   data,
   showButton = true,
@@ -38,8 +40,8 @@ const PrayerCard = ({
   return (
     <LongPress>
       <LongPress.Wrapper
+        id={id}
         onCardDelete={onPrayerCardDelete}
-        highlightStyle={styles.highlight}
         style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
       >
         <View style={[memoizedColor, styles.icon]} />

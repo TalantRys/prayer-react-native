@@ -8,11 +8,8 @@ import React, {
   useState,
 } from 'react';
 import {
-  Platform,
   Pressable,
   PressableProps,
-  StatusBar,
-  StyleProp,
   StyleSheet,
   Text,
   TextInput,
@@ -20,15 +17,10 @@ import {
   TouchableOpacity,
   TouchableOpacityProps,
   View,
-  ViewStyle,
 } from 'react-native';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated from 'react-native-reanimated';
-import Highlight, {
-  HighlightOverlay,
-  resolvePressableStyle,
-  useHighlight,
-} from './Highlight';
+import { useCustomHighlightContext } from './CustomHighlightProvider';
 import { Trash } from './icons';
 
 type LongPressContextType = {
@@ -49,68 +41,39 @@ const useLongPressContext = () => {
 };
 
 const LongPressProvider = ({ children }: PropsWithChildren) => {
-  const { active, setActive } = useHighlight();
+  const [edit, setEdit] = useState(false);
 
   return (
-    <LongPressContext.Provider value={{ edit: active, setEdit: setActive }}>
+    <LongPressContext.Provider value={{ edit, setEdit }}>
       {children}
-      <HighlightOverlay />
     </LongPressContext.Provider>
   );
 };
 
 const LongPress = ({ children }: PropsWithChildren) => {
-  return (
-    <Highlight>
-      <LongPressProvider>{children}</LongPressProvider>
-    </Highlight>
-  );
+  return <LongPressProvider>{children}</LongPressProvider>;
 };
 
 interface WrapperProps extends Omit<PressableProps, 'children'> {
   children: React.ReactNode;
   onCardDelete: () => void;
   swipeActionStyle?: TouchableOpacityProps['style'];
-  highlightStyle?: StyleProp<ViewStyle>;
 }
 
 const Wrapper = ({
   children,
   swipeActionStyle,
   onCardDelete,
-  highlightStyle,
-  style,
   onLongPress,
+  id,
   ...props
 }: WrapperProps) => {
   const { edit, setEdit } = useLongPressContext();
-  const { setLayout, setContent, setWrapperStyle } = useHighlight();
-
-  const containerRef = useRef<View>(null);
-  const [placeholderHeight, setPlaceholderHeight] = useState(0);
-
-  useEffect(() => {
-    if (edit) {
-      setContent(children);
-      setWrapperStyle(
-        StyleSheet.flatten([
-          resolvePressableStyle(style, false),
-          StyleSheet.flatten(highlightStyle),
-        ]) as ViewStyle,
-      );
-    }
-  }, [children, edit, highlightStyle, setContent, setWrapperStyle, style]);
+  const { setHighlightId } = useCustomHighlightContext();
 
   const handleLongPress: PressableProps['onLongPress'] = event => {
-    const statusBarHeight = StatusBar.currentHeight || 0;
-    containerRef.current?.measureInWindow((x, y, width, height) => {
-      // Apply the offset ONLY on Android
-      const correctedY = Platform.OS === 'android' ? y + statusBarHeight : y;
-
-      setPlaceholderHeight(height);
-      setLayout({ x, y: correctedY, width, height });
-      setEdit(true);
-    });
+    setEdit(true);
+    setHighlightId(id || null);
     onLongPress?.(event);
   };
 
@@ -128,15 +91,11 @@ const Wrapper = ({
         />
       )}
     >
-      {edit ? (
-        <View style={{ height: placeholderHeight }} />
-      ) : (
-        <View ref={containerRef} collapsable={false}>
-          <Pressable {...props} style={style} onLongPress={handleLongPress}>
-            {children}
-          </Pressable>
-        </View>
-      )}
+      <View collapsable={false}>
+        <Pressable {...props} onLongPress={handleLongPress}>
+          {children}
+        </Pressable>
+      </View>
     </ReanimatedSwipeable>
   );
 };
@@ -164,12 +123,15 @@ interface FieldProps extends TextInputProps {
 
 const Field = ({ value, onFieldChange, style, ...props }: FieldProps) => {
   const { edit, setEdit } = useLongPressContext();
+  const { setHighlightId } = useCustomHighlightContext();
 
   const inputRef = useRef<TextInput>(null);
   useEffect(() => {
     if (edit) {
-      const focusTimer = setTimeout(() => inputRef.current?.focus(), 50);
-      return () => clearTimeout(focusTimer);
+      // const focusTimer = setTimeout(() => inputRef.current?.focus(), 50);
+      // return () => clearTimeout(focusTimer);
+
+      inputRef.current?.focus();
     }
   }, [edit]);
 
@@ -189,7 +151,10 @@ const Field = ({ value, onFieldChange, style, ...props }: FieldProps) => {
       style={[styles.textInput, style]}
       value={value}
       onChangeText={handleChange}
-      onBlur={() => setEdit(false)}
+      onBlur={() => {
+        setEdit(false);
+        setHighlightId(null);
+      }}
     />
   );
 };

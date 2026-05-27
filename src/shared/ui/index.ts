@@ -3,14 +3,15 @@ import UIView from './UIView';
 import UIButton from './UIButton';
 import UILoader from './UILoader';
 import UILink from './UILink';
+import UIInput from './UIInput';
 import SubscribeButton from './SubscribeButton';
 import IconButton from './IconButton';
 import BackButton from './BackButton';
 import PlusButton from './PlusButton';
 import ExitButton from './ExitButton';
 import CloseButton from './CloseButton';
-import Highlight from './Highlight';
 import LongPress from './LongPress';
+import CustomHighlightProvider from './CustomHighlightProvider';
 
 export * from './icons';
 
@@ -19,13 +20,14 @@ export {
   UIView,
   UIButton,
   UILoader,
-  SubscribeButton,
   UILink,
+  UIInput,
+  SubscribeButton,
   IconButton,
   BackButton,
   PlusButton,
   ExitButton,
   CloseButton,
-  Highlight,
   LongPress,
+  CustomHighlightProvider,
 };
