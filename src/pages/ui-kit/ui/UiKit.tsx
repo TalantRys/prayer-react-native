@@ -36,8 +36,14 @@ import {
   UIText,
   UsersDesks,
 } from '@shared/ui';
+import { useCustomHighlightContext } from '@shared/ui/CustomHighlightProvider';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import {
+  HighlightableElement,
+  HighlightOverlay,
+} from 'react-native-highlight-overlay';
+import { UIKIT_DATA } from '../model';
 
 export const styles = StyleSheet.create({
   main: {
@@ -82,6 +88,7 @@ export const styles = StyleSheet.create({
 });
 
 export default function UiKit() {
+  const { highlightId, setHighlightId } = useCustomHighlightContext();
   const [isSubscribed, setIsSubscribed] = useState(true);
   const handleSubscribed = () => setIsSubscribed(state => !state);
 
@@ -92,7 +99,7 @@ export default function UiKit() {
     console.log('value', fieldValue);
   }
 
-  function testCardDelete(id: number) {
+  function testCardDelete(id: number | string) {
     console.log(`Card ${id} deleted`);
   }
 
@@ -100,7 +107,7 @@ export default function UiKit() {
     console.log('Comment submitted');
   }
   return (
-    <ScrollView style={styles.main}>
+    <ScrollView contentContainerStyle={styles.main}>
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Buttons</HeaderTitle>
 
@@ -193,6 +200,7 @@ export default function UiKit() {
               style={styles.longTapEdit}
               swipeActionStyle={styles.longTapActionDelete}
               onCardDelete={() => testCardDelete(1)}
+              id={'test-long-press'}
             >
               <LongPress.Field
                 value={fieldValue}
@@ -296,35 +304,47 @@ export default function UiKit() {
 
       <View style={styles.Block}>
         <HeaderTitle style={styles.Title}>Prayer cards</HeaderTitle>
+
         <View style={styles.Block}>
-          <PrayerCard
-            data={{ title: 'For family', members: 100, complete: 1000 }}
-            onPrayerCardDelete={() => testCardDelete(1)}
-          />
-          <PrayerCard
-            color={'yellow'}
-            data={{ title: 'For family', members: 100, complete: 1000 }}
-            showButton={false}
-            onPrayerCardDelete={() => testCardDelete(2)}
-          />
-          <PrayerCard
-            color={'orange'}
-            data={{ title: 'For family', members: 100, complete: 1000 }}
-            onPrayerCardDelete={() => testCardDelete(3)}
-          />
+          {UIKIT_DATA.prayers.map(item => (
+            <HighlightableElement
+              key={item.id}
+              id={item.id}
+              options={{
+                mode: 'rectangle',
+                clickthroughHighlight: false,
+                borderRadius: RADIUS.radius8,
+              }}
+            >
+              <PrayerCard
+                id={item.id}
+                data={item}
+                onPrayerCardDelete={() => testCardDelete(item.id)}
+              />
+            </HighlightableElement>
+          ))}
         </View>
 
         <HeaderTitle style={styles.Title}>Desk cards</HeaderTitle>
         <View style={styles.Block}>
-          <Desk
-            deskTitle={'Larisa’s desk'}
-            onDeskDelete={() => testCardDelete(4)}
-          />
-          <Desk
-            onDeskDelete={() => testCardDelete(5)}
-            deskTitle={'Larisa’s desk'}
-            disabled={true}
-          />
+          {UIKIT_DATA.desks.map(item => (
+            <HighlightableElement
+              key={item.id}
+              id={item.id}
+              options={{
+                mode: 'rectangle',
+                clickthroughHighlight: false,
+                borderRadius: RADIUS.radius8,
+              }}
+            >
+              <Desk
+                id={item.id}
+                deskTitle={item.title}
+                onDeskDelete={() => testCardDelete(item.id)}
+                disabled={item.disabled}
+              />
+            </HighlightableElement>
+          ))}
         </View>
       </View>
 
@@ -377,6 +397,12 @@ export default function UiKit() {
           <Arrow />
         </View>
       </View>
+
+      {/* Overlay must be inside the same ScrollView as the highlighted element */}
+      <HighlightOverlay
+        highlightedElementId={highlightId}
+        onDismiss={() => setHighlightId(null)}
+      />
     </ScrollView>
   );
 }

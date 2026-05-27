@@ -9,9 +9,13 @@ import { MyDesk } from '@pages/my-desk';
 import { UsersDesks } from '@pages/users-desks';
 import { UiKit } from '@pages/ui-kit';
 import { AppRoutes } from '@shared/constants';
+import { CustomHighlightProvider } from '@shared/ui';
 
 const RootStack = createNativeStackNavigator({
   initialRouteName: AppRoutes.UIKit,
+  layout: props => {
+    return <CustomHighlightProvider>{props.children}</CustomHighlightProvider>;
+  },
   screens: {
     [AppRoutes.LogIn]: {
       screen: LogIn,
