@@ -84,6 +84,7 @@ export default function UIInput({
           placeholder={placeholder}
           placeholderTextColor={COLORS.primary[600]}
           underlineColorAndroid="transparent"
+          selectionColor={COLORS.cursorColor}
           inlineImagePadding={0}
           style={[
             styles.input,

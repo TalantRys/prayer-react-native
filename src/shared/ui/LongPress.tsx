@@ -146,6 +146,7 @@ const Field = ({ value, onFieldChange, style, ...props }: FieldProps) => {
   ) : (
     <TextInput
       {...props}
+      selectionColor={COLORS.cursorColor}
       ref={inputRef}
       editable={edit}
       style={[styles.textInput, style]}

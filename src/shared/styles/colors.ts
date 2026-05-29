@@ -1,5 +1,6 @@
 export const COLORS = {
   bgColor: '#fcfcfc',
+  cursorColor: '#de6352',
   primary: {
     800: '#2a2a2a',
     700: '#696969',
