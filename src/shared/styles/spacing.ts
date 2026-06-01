@@ -10,4 +10,4 @@ export const SPACING = {
   space9: 36,
   space10: 40,
   space11: 44,
-};
+} as const;
