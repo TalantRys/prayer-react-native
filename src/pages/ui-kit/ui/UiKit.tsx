@@ -117,8 +117,8 @@ export default function UiKit() {
         />
 
         <UIText variant={'headline1Semibold'}>Text button</UIText>
-        <UILink screen={AppRoutes.LogIn}>Log in</UILink>
-        <UILink screen={AppRoutes.LogIn} disabled={true}>
+        <UILink screen={AppRoutes.Login}>Log in</UILink>
+        <UILink screen={AppRoutes.Login} disabled={true}>
           Log in
         </UILink>
 

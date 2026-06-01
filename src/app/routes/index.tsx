@@ -1,4 +1,4 @@
-import { LogIn, Registration } from '@pages/log-in';
+import { LoginScreen, Registration } from '@pages/log-in';
 import { UiKit } from '@pages/ui-kit';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
@@ -13,11 +13,11 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { HomeTabs } from './tabs';
 
 const RootStack = createNativeStackNavigator({
-  initialRouteName: AppRoutes.UIKit,
+  initialRouteName: AppRoutes.Login,
   screens: {
     Home: { screen: HomeTabs },
-    [AppRoutes.LogIn]: {
-      screen: LogIn,
+    [AppRoutes.Login]: {
+      screen: LoginScreen,
       options: {
         headerShown: false,
       },
