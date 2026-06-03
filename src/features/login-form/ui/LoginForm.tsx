@@ -1,27 +1,11 @@
 import { AppRoutes, LoginInputs } from '@shared/constants';
 import { Spacer, UIButton, UILink, UIText, UIView } from '@shared/ui';
 import { FormInput } from '@shared/ui/Form';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { useLoginForm } from '../model';
 import { styles } from './LoginForm.styles';
 
-type LoginFormValues = {
-  [LoginInputs.email]: string;
-  [LoginInputs.password]: string;
-};
-
 export default function LoginForm() {
-  const {
-    control,
-    handleSubmit,
-    formState: { isDirty, isValid },
-  } = useForm<LoginFormValues>({
-    defaultValues: {
-      [LoginInputs.email]: '',
-      [LoginInputs.password]: '',
-    },
-  });
-
-  const onSubmit: SubmitHandler<LoginFormValues> = e => console.log(e);
+  const { control, onLogin, isDirty, isValid } = useLoginForm();
 
   return (
     <UIView style={styles.form}>
@@ -58,7 +42,7 @@ export default function LoginForm() {
 
       <Spacer size={42} />
 
-      <UIButton onPress={handleSubmit(onSubmit)} disabled={isDirty && !isValid}>
+      <UIButton onPress={onLogin} disabled={isDirty && !isValid}>
         Confirm
       </UIButton>
       <Spacer size={12} />
