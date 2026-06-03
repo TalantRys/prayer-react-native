@@ -18,7 +18,7 @@ type RightIconProps = {
   disabled?: boolean;
 };
 
-interface UIInputProps extends TextInputProps {
+export interface UIInputProps extends TextInputProps {
   label?: string;
   status?: 'error' | 'success';
   error?: string;
