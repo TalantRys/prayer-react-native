@@ -1,6 +1,6 @@
+import { LoginInputs } from '@entities/login';
 import { useForm } from 'react-hook-form';
 import { LoginFormValues } from './LoginFormValues';
-import { LoginInputs } from '@shared/constants';
 
 export const useLoginForm = () => {
   const {

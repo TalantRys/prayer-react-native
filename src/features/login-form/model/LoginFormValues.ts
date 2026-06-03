@@ -1,4 +1,4 @@
-import { LoginInputs } from "@shared/constants";
+import { LoginInputs } from "@entities/login";
 
 export type LoginFormValues = {
   [LoginInputs.email]: string;

@@ -1,0 +1,1 @@
+export { LoginInputs } from './inputs';
