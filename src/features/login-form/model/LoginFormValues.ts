@@ -1,6 +1,4 @@
-import { LoginInputs } from "@entities/login";
+import { InferType } from 'yup';
+import { loginSchema } from './login-schema';
 
-export type LoginFormValues = {
-  [LoginInputs.email]: string;
-  [LoginInputs.password]: string;
-};
+export type LoginFormValues = InferType<typeof loginSchema>;

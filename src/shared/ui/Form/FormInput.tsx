@@ -6,20 +6,18 @@ interface FormInputProps<TFieldValues extends FieldValues> {
   inputProps?: UIInputProps;
   control: ControllerProps<TFieldValues>['control'];
   name: ControllerProps<TFieldValues>['name'];
-  rules?: ControllerProps<TFieldValues>['rules'];
 }
 
 function FormInput<TFieldValues extends FieldValues>({
   control,
   name,
-  rules,
-  inputProps: { ...inputProps } = {},
+  inputProps,
 }: FormInputProps<TFieldValues>) {
   return (
     <Controller
       control={control}
       name={name}
-      rules={rules}
+      disabled={inputProps?.disabled}
       render={({ field, fieldState: { error, invalid, isDirty } }) => (
         <UIInput
           {...field}

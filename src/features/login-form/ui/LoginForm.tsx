@@ -16,12 +16,10 @@ export default function LoginForm() {
       <FormInput
         control={control}
         name={LoginInputs.email}
-        rules={{
-          required: 'Enter correct e-mail',
-        }}
         inputProps={{
           label: 'Email',
           placeholder: 'Enter your e-mail',
+          keyboardType: 'email-address',
         }}
       />
 
@@ -30,10 +28,6 @@ export default function LoginForm() {
       <FormInput
         control={control}
         name={LoginInputs.password}
-        rules={{
-          required: 'Password required',
-          minLength: { value: 6, message: '6 min' },
-        }}
         inputProps={{
           label: 'Password',
           placeholder: 'Enter your password',
