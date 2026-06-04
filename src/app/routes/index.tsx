@@ -9,7 +9,10 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AppRoutes } from '@shared/constants';
 import { CustomHighlightProvider } from '@shared/ui';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { KeyboardProvider } from 'react-native-keyboard-controller';
+import {
+  KeyboardProvider,
+  KeyboardToolbar,
+} from 'react-native-keyboard-controller';
 import { HomeTabs } from './tabs';
 
 const RootStack = createNativeStackNavigator({
@@ -45,6 +48,11 @@ const RootStack = createNativeStackNavigator({
       <CustomHighlightProvider>
         <Navigator />
       </CustomHighlightProvider>
+      <KeyboardToolbar>
+        <KeyboardToolbar.Prev />
+        <KeyboardToolbar.Next />
+        <KeyboardToolbar.Done />
+      </KeyboardToolbar>
     </KeyboardProvider>
   </GestureHandlerRootView>
 ));
