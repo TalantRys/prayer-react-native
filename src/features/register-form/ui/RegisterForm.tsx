@@ -1,0 +1,72 @@
+import { RegisterInputs } from '@entities/login';
+import { AppRoutes } from '@shared/constants';
+import { Spacer, UIButton, UILink, UIText, UIView } from '@shared/ui';
+import { FormInput } from '@shared/ui/Form';
+import { useRegisterForm } from '../model';
+import { styles } from './RegisterForm.styles';
+
+export default function RegisterForm() {
+  const { control, onRegister, isDirty, isValid } = useRegisterForm();
+
+  return (
+    <UIView style={styles.form}>
+      <UIText variant={'title1Bold'}>Registration</UIText>
+      <Spacer size={28} />
+
+      <FormInput
+        control={control}
+        name={RegisterInputs.name}
+        inputProps={{
+          label: 'Name',
+          placeholder: 'Enter your first name',
+        }}
+      />
+      <Spacer size={28} />
+
+      <FormInput
+        control={control}
+        name={RegisterInputs.email}
+        inputProps={{
+          label: 'Email',
+          placeholder: 'Enter your e-mail',
+          keyboardType: 'email-address',
+        }}
+      />
+
+      <Spacer size={28} />
+
+      <FormInput
+        control={control}
+        name={RegisterInputs.password}
+        inputProps={{
+          label: 'Password',
+          placeholder: 'Enter your password',
+          isPassword: true,
+        }}
+      />
+
+      <Spacer size={28} />
+
+      <FormInput
+        control={control}
+        name={RegisterInputs.confirmPassword}
+        inputProps={{
+          label: 'Confirm password',
+          placeholder: 'Enter your password again',
+          isPassword: true,
+        }}
+      />
+      <Spacer size={42} />
+
+      <UIButton onPress={onRegister} disabled={isDirty && !isValid}>
+        Register
+      </UIButton>
+      <Spacer size={12} />
+
+      <UIText variant={'body2Regular'} color={700} textAlign={'center'}>
+        Already have an account?{' '}
+        <UILink screen={AppRoutes.Login}>Log in</UILink>
+      </UIText>
+    </UIView>
+  );
+}

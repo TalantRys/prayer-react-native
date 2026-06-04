@@ -1,4 +1,4 @@
 import LoginScreen from './LoginScreen.tsx';
-import Registration from './Registration.tsx';
+import RegistrationScreen from './RegistrationScreen.tsx';
 
-export { LoginScreen, Registration };
+export { LoginScreen, RegistrationScreen };

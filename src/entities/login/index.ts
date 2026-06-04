@@ -1,1 +1,1 @@
-export { LoginInputs } from './inputs';
+export * from './inputs';
