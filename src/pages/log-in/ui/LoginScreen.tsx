@@ -1,5 +1,5 @@
-import { globalStyles } from '@app/styles';
 import { LoginForm } from '@features/login-form';
+import { globalStyles } from '@shared/styles';
 import { SafeContainer, Spacer } from '@shared/ui';
 import SpriteBackground from '@shared/ui/SpriteBackground';
 import React from 'react';

@@ -1,7 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-export const globalStyles = StyleSheet.create({
+export default StyleSheet.create({
   flex: {
     flex: 1,
+  },
+  flexGrow: {
+    flexGrow: 1,
   },
 });
