@@ -1,4 +1,4 @@
-import { LoginScreen, RegistrationScreen } from '@pages/log-in';
+import { LoginScreen, RegistrationScreen } from '@pages/auth';
 import { UiKit } from '@pages/ui-kit';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
