@@ -22,6 +22,11 @@ export function useIsSignedOut() {
   return !useIsSignedIn();
 }
 
+export function useIsRegistered() {
+  const { success } = useSignInContext();
+  return success;
+}
+
 const SignInProvider = ({ children }: React.PropsWithChildren) => {
   const { userToken, success } = useAppSelector(selectAuth);
   const isSignedIn = userToken != null;

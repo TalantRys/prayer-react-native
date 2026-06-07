@@ -1,12 +1,11 @@
-import { RegisterInputs } from '../model';
 import { AppRoutes } from '@shared/constants';
 import { Spacer, UIButton, UILink, UIText, UIView } from '@shared/ui';
 import { FormInput } from '@shared/ui/Form';
-import { useRegisterForm } from '../model';
+import { RegisterInputs, useRegisterForm } from '../model';
 import { styles } from './RegisterForm.styles';
 
 export default function RegisterForm() {
-  const { control, onRegister, isDirty, isValid } = useRegisterForm();
+  const { control, onRegister, isDirty, isValid, loading } = useRegisterForm();
 
   return (
     <UIView style={styles.form}>
@@ -58,7 +57,11 @@ export default function RegisterForm() {
       />
       <Spacer size={42} />
 
-      <UIButton onPress={onRegister} disabled={isDirty && !isValid}>
+      <UIButton
+        onPress={onRegister}
+        disabled={isDirty && !isValid}
+        state={loading ? 'loading' : 'initial'}
+      >
         Register
       </UIButton>
       <Spacer size={12} />

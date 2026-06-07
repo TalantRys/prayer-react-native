@@ -1,6 +1,10 @@
-import { useIsSignedIn, useIsSignedOut } from '@app/model';
+import { useIsRegistered, useIsSignedIn, useIsSignedOut } from '@app/model';
 import { authActions } from '@entities/auth';
-import { LoginScreen, RegistrationScreen } from '@pages/auth';
+import {
+  LoginScreen,
+  RegisterFormSuccess,
+  RegistrationScreen,
+} from '@pages/auth';
 import { UiKit } from '@pages/ui-kit';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
@@ -28,6 +32,13 @@ const RootStack = createNativeStackNavigator({
     SignedIn: {
       if: useIsSignedIn,
       screens: {
+        [AppRoutes.RegisterSuccess]: {
+          if: useIsRegistered,
+          screen: RegisterFormSuccess,
+          options: {
+            headerShown: false,
+          },
+        },
         [AppRoutes.Home]: { screen: HomeTabs },
       },
       screenOptions: {

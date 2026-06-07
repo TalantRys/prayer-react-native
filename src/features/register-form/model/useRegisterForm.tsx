@@ -1,10 +1,14 @@
-import { RegisterInputs } from './register-schema';
+import { registerUser, selectAuth } from '@entities/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
-import { registerSchema } from './register-schema';
+import { RegisterInputs, registerSchema } from './register-schema';
 import { RegisterFormValues } from './RegisterFormValues';
 
 export const useRegisterForm = () => {
+  const { loading } = useAppSelector(selectAuth);
+  const dispatch = useAppDispatch();
+
   const {
     control,
     handleSubmit,
@@ -12,13 +16,17 @@ export const useRegisterForm = () => {
   } = useForm<RegisterFormValues>({
     mode: 'onChange',
     defaultValues: {
+      [RegisterInputs.name]: '',
       [RegisterInputs.email]: '',
       [RegisterInputs.password]: '',
+      [RegisterInputs.confirmPassword]: '',
     },
     resolver: yupResolver(registerSchema),
   });
 
-  const onRegister = handleSubmit(async e => console.log(e));
+  const onRegister = handleSubmit(async data => {
+    dispatch(registerUser(data));
+  });
 
-  return { control, onRegister, isDirty, isValid };
+  return { control, onRegister, isDirty, isValid, loading };
 };
