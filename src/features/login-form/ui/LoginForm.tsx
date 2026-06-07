@@ -4,9 +4,10 @@ import { Spacer, UIButton, UILink, UIText, UIView } from '@shared/ui';
 import { FormInput } from '@shared/ui/Form';
 import { useLoginForm } from '../model';
 import { styles } from './LoginForm.styles';
+import { COLORS } from '@shared/styles';
 
 export default function LoginForm() {
-  const { control, onLogin, isDirty, isValid } = useLoginForm();
+  const { control, onLogin, isDirty, isValid, loading, error } = useLoginForm();
 
   return (
     <UIView style={styles.form}>
@@ -37,7 +38,24 @@ export default function LoginForm() {
 
       <Spacer size={42} />
 
-      <UIButton onPress={onLogin} disabled={isDirty && !isValid}>
+      {!!error && (
+        <>
+          <UIText
+            variant={'body2Regular'}
+            textAlign={'center'}
+            style={{ color: COLORS.additional.error }}
+          >
+            {error}
+          </UIText>
+          <Spacer size={12} />
+        </>
+      )}
+
+      <UIButton
+        onPress={onLogin}
+        disabled={isDirty && !isValid}
+        state={loading ? 'loading' : 'initial'}
+      >
         Confirm
       </UIButton>
       <Spacer size={12} />

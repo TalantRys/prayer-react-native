@@ -1,10 +1,14 @@
-import { LoginInputs } from './login-schema'; 
+import { loginUser, selectAuth } from '@entities/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
-import { loginSchema } from './login-schema';
+import { LoginInputs, loginSchema } from './login-schema';
 import { LoginFormValues } from './LoginFormValues';
 
 export const useLoginForm = () => {
+  const { loading, error } = useAppSelector(selectAuth);
+  const dispatch = useAppDispatch();
+
   const {
     control,
     handleSubmit,
@@ -18,7 +22,9 @@ export const useLoginForm = () => {
     resolver: yupResolver(loginSchema),
   });
 
-  const onLogin = handleSubmit(async e => console.log(e));
+  const onLogin = handleSubmit(async data => {
+    dispatch(loginUser(data));
+  });
 
-  return { control, onLogin, isDirty, isValid };
+  return { control, onLogin, isDirty, isValid, loading, error };
 };
