@@ -1,4 +1,4 @@
-import { LoginInputs } from '@entities/login';
+import { LoginInputs } from './login-schema'; 
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { loginSchema } from './login-schema';

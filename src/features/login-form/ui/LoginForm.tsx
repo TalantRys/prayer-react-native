@@ -1,4 +1,4 @@
-import { LoginInputs } from '@entities/login';
+import { LoginInputs } from '../model';
 import { AppRoutes } from '@shared/constants';
 import { Spacer, UIButton, UILink, UIText, UIView } from '@shared/ui';
 import { FormInput } from '@shared/ui/Form';

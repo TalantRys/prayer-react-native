@@ -1,4 +1,4 @@
-import { RegisterInputs } from '@entities/login';
+import { RegisterInputs } from './register-schema';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { registerSchema } from './register-schema';
