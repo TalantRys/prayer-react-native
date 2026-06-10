@@ -10,6 +10,7 @@ import {
   REHYDRATE,
 } from 'redux-persist';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { rozeniteDevToolsEnhancer } from '@rozenite/redux-devtools-plugin';
 
 import reducers from './ducks';
 
@@ -29,6 +30,8 @@ export const store = configureStore({
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
     }),
+  enhancers: getDefaultEnhancers =>
+    getDefaultEnhancers().concat(rozeniteDevToolsEnhancer()),
 });
 
 export const persistor = persistStore(store);

@@ -3,6 +3,7 @@ const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config');
 
 const defaultConfig = getDefaultConfig(__dirname);
 const { assetExts, sourceExts } = defaultConfig.resolver;
+const { withRozenite } = require('@rozenite/metro');
 
 /**
  * Metro configuration
@@ -31,4 +32,6 @@ const config = {
   },
 };
 
-module.exports = mergeConfig(defaultConfig, config);
+module.exports = withRozenite(mergeConfig(defaultConfig, config), {
+  enabled: process.env.WITH_ROZENITE === 'true',
+});
