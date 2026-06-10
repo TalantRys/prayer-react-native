@@ -1,8 +1,12 @@
 import { Navigation } from '@app/routes';
+import { persistor, store } from '@app/store';
 import { DefaultTheme, Theme } from '@react-navigation/native';
 import { COLORS } from '@shared/styles';
+import { UILoader } from '@shared/ui';
 import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
 
 const MyTheme: Theme = {
   ...DefaultTheme,
@@ -19,7 +23,14 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={'dark-content'} />
-      <Navigation theme={MyTheme} />
+      <Provider store={store}>
+        <PersistGate
+          loading={<UILoader dark size={'large'} />}
+          persistor={persistor}
+        >
+          <Navigation theme={MyTheme} />
+        </PersistGate>
+      </Provider>
     </SafeAreaProvider>
   );
 }
