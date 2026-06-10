@@ -1,3 +1,4 @@
+import { SignInProvider } from '@app/model';
 import { Navigation } from '@app/routes';
 import { persistor, store } from '@app/store';
 import { DefaultTheme, Theme } from '@react-navigation/native';
@@ -28,7 +29,9 @@ function App() {
           loading={<UILoader dark size={'large'} />}
           persistor={persistor}
         >
-          <Navigation theme={MyTheme} />
+          <SignInProvider>
+            <Navigation theme={MyTheme} />
+          </SignInProvider>
         </PersistGate>
       </Provider>
     </SafeAreaProvider>
