@@ -1,4 +1,4 @@
-import { Action, configureStore, ThunkAction } from '@reduxjs/toolkit';
+import { configureStore } from '@reduxjs/toolkit';
 import {
   FLUSH,
   PAUSE,
@@ -35,18 +35,3 @@ export const store = configureStore({
 });
 
 export const persistor = persistStore(store);
-
-declare global {
-  // Infer the type of `store`
-  type AppStore = typeof store;
-  type RootState = ReturnType<AppStore['getState']>;
-  // Infer the `AppDispatch` type from the store itself
-  type AppDispatch = AppStore['dispatch'];
-  // Define a reusable type describing thunk functions
-  type AppThunk<ThunkReturnType = void> = ThunkAction<
-    ThunkReturnType,
-    RootState,
-    unknown,
-    Action
-  >;
-}

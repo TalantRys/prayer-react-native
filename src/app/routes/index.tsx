@@ -85,12 +85,6 @@ const RootStack = createNativeStackNavigator({
   );
 });
 
-type RootStackParamList = StaticParamList<typeof RootStack>;
-
-declare global {
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
-}
+export type RootStackParamList = StaticParamList<typeof RootStack>;
 
 export const Navigation = createStaticNavigation(RootStack);
