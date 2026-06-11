@@ -1,4 +1,4 @@
-import { useIsRegistered, useIsSignedIn, useIsSignedOut } from '@app/model';
+import { useIsSignedIn, useIsSignedOut } from '@app/model';
 import { authActions } from '@entities/auth';
 import {
   LoginScreen,
@@ -32,14 +32,13 @@ const RootStack = createNativeStackNavigator({
     SignedIn: {
       if: useIsSignedIn,
       screens: {
+        [AppRoutes.Home]: HomeTabs,
         [AppRoutes.RegisterSuccess]: {
-          if: useIsRegistered,
           screen: RegisterFormSuccess,
           options: {
             headerShown: false,
           },
         },
-        [AppRoutes.Home]: { screen: HomeTabs },
       },
       screenOptions: {
         headerRight: Logout,

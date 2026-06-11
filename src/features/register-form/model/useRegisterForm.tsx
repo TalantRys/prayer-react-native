@@ -4,10 +4,13 @@ import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
 import { RegisterInputs, registerSchema } from './registerSchema';
 import { RegisterFormValues } from './RegisterFormValues';
+import { useNavigation } from '@react-navigation/native';
+import { AppRoutes } from '@shared/constants';
 
 export const useRegisterForm = () => {
   const { loading } = useAppSelector(selectAuth);
   const dispatch = useAppDispatch();
+  const navigation = useNavigation();
 
   const {
     control,
@@ -25,7 +28,9 @@ export const useRegisterForm = () => {
   });
 
   const onRegister = handleSubmit(async data => {
-    dispatch(registerUser(data));
+    dispatch(registerUser(data)).then(() =>
+      navigation.navigate(AppRoutes.RegisterSuccess),
+    );
   });
 
   return { control, onRegister, isDirty, isValid, loading };

@@ -12,6 +12,7 @@ const RegisterFormSuccess = () => {
       <Spacer flex={1} />
 
       <UIView style={styles.success}>
+        {/* eslint-disable-next-line import/no-internal-modules */}
         <Image source={require('./assets/RegistrationSuccess.png')} />
         <Spacer size={20} />
         <UIText textAlign={'center'} variant={'headline1Semibold'}>
@@ -20,7 +21,11 @@ const RegisterFormSuccess = () => {
       </UIView>
       <Spacer flex={1} />
 
-      <UIButton onPress={() => navigation.navigate(AppRoutes.Home)}>
+      <UIButton
+        onPress={() =>
+          navigation.navigate(AppRoutes.Home, undefined, { pop: true })
+        }
+      >
         Get started
       </UIButton>
     </SafeContainer>

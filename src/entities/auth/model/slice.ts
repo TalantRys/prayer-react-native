@@ -6,7 +6,6 @@ const initialState: AuthType = {
   loading: false,
   userInfo: {}, // for user object
   userToken: null, // for storing the JWT
-  success: false, // for monitoring the registration process.
 };
 
 const authSlice = createSlice({
@@ -17,7 +16,6 @@ const authSlice = createSlice({
       state.loading = false;
       state.userInfo = {};
       state.userToken = null;
-      state.success = false;
     },
   },
   extraReducers: builder => {
@@ -27,7 +25,6 @@ const authSlice = createSlice({
       })
       .addCase(registerUser.fulfilled, (state, { payload }) => {
         state.loading = false;
-        state.success = true;
         state.userInfo = payload;
         state.userToken = payload.token;
       })

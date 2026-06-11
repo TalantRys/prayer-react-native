@@ -4,7 +4,6 @@ import * as React from 'react';
 
 const SignInContext = React.createContext({
   isSignedIn: false,
-  success: false,
 });
 
 export function useSignInContext() {
@@ -22,17 +21,12 @@ export function useIsSignedOut() {
   return !useIsSignedIn();
 }
 
-export function useIsRegistered() {
-  const { success } = useSignInContext();
-  return success;
-}
-
 const SignInProvider = ({ children }: React.PropsWithChildren) => {
-  const { userToken, success } = useAppSelector(selectAuth);
+  const { userToken } = useAppSelector(selectAuth);
   const isSignedIn = userToken != null;
 
   return (
-    <SignInContext.Provider value={{ isSignedIn, success }}>
+    <SignInContext.Provider value={{ isSignedIn }}>
       {children}
     </SignInContext.Provider>
   );

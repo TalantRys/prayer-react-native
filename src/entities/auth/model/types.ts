@@ -16,5 +16,4 @@ export type AuthType = {
   loading: boolean;
   userInfo: UserType | {};
   userToken: string | null;
-  success: boolean;
 };
