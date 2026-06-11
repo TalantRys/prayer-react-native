@@ -7,7 +7,8 @@ import { styles } from './LoginForm.styles';
 import { COLORS } from '@shared/styles';
 
 export default function LoginForm() {
-  const { control, onLogin, isDirty, isValid, loading, error } = useLoginForm();
+  const { control, onLogin, isDirty, isValid, loading, errorMess } =
+    useLoginForm();
 
   return (
     <UIView style={styles.form}>
@@ -42,14 +43,14 @@ export default function LoginForm() {
 
       <Spacer size={42} />
 
-      {!!error && (
+      {!!errorMess && (
         <>
           <UIText
             variant={'body2Regular'}
             textAlign={'center'}
             style={{ color: COLORS.additional.error }}
           >
-            {error}
+            {errorMess}
           </UIText>
           <Spacer size={12} />
         </>

@@ -4,9 +4,11 @@ import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
 import { LoginInputs, loginSchema } from './loginSchema';
 import { LoginFormValues } from './LoginFormValues';
+import { useState } from 'react';
 
 export const useLoginForm = () => {
-  const { loading, error } = useAppSelector(selectAuth);
+  const { loading } = useAppSelector(selectAuth);
+  const [errorMess, setErrorMess] = useState('');
   const dispatch = useAppDispatch();
 
   const {
@@ -23,8 +25,11 @@ export const useLoginForm = () => {
   });
 
   const onLogin = handleSubmit(async data => {
-    dispatch(loginUser(data));
+    setErrorMess('');
+    dispatch(loginUser(data)).then(({ payload }) => {
+      if (payload.error) setErrorMess(payload.error);
+    });
   });
 
-  return { control, onLogin, isDirty, isValid, loading, error };
+  return { control, onLogin, isDirty, isValid, loading, errorMess };
 };

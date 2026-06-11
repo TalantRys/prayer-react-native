@@ -32,7 +32,7 @@ export const loginUser = createAppAsyncThunk(
       });
 
       if (response.data.token === undefined) {
-        return thunkAPI.rejectWithValue('Cound not find an account');
+        return thunkAPI.rejectWithValue({ error: 'Cound not find an account' });
       }
       return response.data;
     } catch (error) {
