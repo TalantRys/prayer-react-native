@@ -1,3 +1,3 @@
 export { useRegisterForm } from './useRegisterForm';
-export { RegisterInputs } from './register-schema';
+export { RegisterInputs } from './registerSchema';
 export type { RegisterFormValues } from './RegisterFormValues';

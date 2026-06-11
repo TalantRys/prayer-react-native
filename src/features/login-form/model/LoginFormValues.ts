@@ -1,4 +1,4 @@
 import { InferType } from 'yup';
-import { loginSchema } from './login-schema';
+import { loginSchema } from './loginSchema';
 
 export type LoginFormValues = InferType<typeof loginSchema>;

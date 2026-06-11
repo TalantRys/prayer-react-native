@@ -2,7 +2,7 @@ import { loginUser, selectAuth } from '@entities/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
-import { LoginInputs, loginSchema } from './login-schema';
+import { LoginInputs, loginSchema } from './loginSchema';
 import { LoginFormValues } from './LoginFormValues';
 
 export const useLoginForm = () => {

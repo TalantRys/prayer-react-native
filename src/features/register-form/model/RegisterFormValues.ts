@@ -1,4 +1,4 @@
 import { InferType } from 'yup';
-import { registerSchema } from './register-schema';
+import { registerSchema } from './registerSchema';
 
 export type RegisterFormValues = InferType<typeof registerSchema>;

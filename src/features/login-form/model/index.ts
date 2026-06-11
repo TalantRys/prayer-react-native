@@ -1,3 +1,3 @@
 export { useLoginForm } from './useLoginForm';
-export { LoginInputs } from './login-schema';
+export { LoginInputs } from './loginSchema';
 export type { LoginFormValues } from './LoginFormValues';

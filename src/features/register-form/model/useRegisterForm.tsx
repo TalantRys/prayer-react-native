@@ -2,7 +2,7 @@ import { registerUser, selectAuth } from '@entities/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useAppDispatch, useAppSelector } from '@shared/store';
 import { useForm } from 'react-hook-form';
-import { RegisterInputs, registerSchema } from './register-schema';
+import { RegisterInputs, registerSchema } from './registerSchema';
 import { RegisterFormValues } from './RegisterFormValues';
 
 export const useRegisterForm = () => {

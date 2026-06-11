@@ -21,6 +21,8 @@ export default function LoginForm() {
           label: 'Email',
           placeholder: 'Enter your e-mail',
           keyboardType: 'email-address',
+          autoCapitalize: 'none',
+          autoCorrect: false,
         }}
       />
 
@@ -33,6 +35,8 @@ export default function LoginForm() {
           label: 'Password',
           placeholder: 'Enter your password',
           isPassword: true,
+          autoCapitalize: 'none',
+          autoCorrect: false,
         }}
       />
 
