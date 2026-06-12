@@ -1,4 +1,9 @@
-import { LogIn, Registration } from '@pages/log-in';
+import { useIsSignedIn, useIsSignedOut } from '@app/model';
+import {
+  LoginScreen,
+  RegisterFormSuccess,
+  RegistrationScreen,
+} from '@pages/auth';
 import { UiKit } from '@pages/ui-kit';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
@@ -9,25 +14,54 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AppRoutes } from '@shared/constants';
 import { CustomHighlightProvider } from '@shared/ui';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { KeyboardProvider } from 'react-native-keyboard-controller';
+import {
+  KeyboardProvider,
+  KeyboardToolbar,
+} from 'react-native-keyboard-controller';
 import { HomeTabs } from './tabs';
+import { SignOutModal } from '@features/sign-out';
+import { COLORS } from '@shared/styles';
 
 const RootStack = createNativeStackNavigator({
-  initialRouteName: AppRoutes.UIKit,
+  groups: {
+    SignedIn: {
+      if: useIsSignedIn,
+      screenOptions: {
+        headerShown: false,
+      },
+      screens: {
+        [AppRoutes.Home]: HomeTabs,
+        [AppRoutes.RegisterSuccess]: RegisterFormSuccess,
+      },
+    },
+    SignedOut: {
+      if: useIsSignedOut,
+      screenOptions: {
+        headerShown: false,
+      },
+      screens: {
+        [AppRoutes.Login]: LoginScreen,
+        [AppRoutes.Registration]: RegistrationScreen,
+      },
+    },
+    Modal: {
+      screenOptions: {
+        presentation: 'transparentModal',
+        animation: 'fade',
+        contentStyle: {
+          backgroundColor: COLORS.modalOverlayColor,
+        },
+      },
+      screens: {
+        [AppRoutes.SignOut]: {
+          if: useIsSignedIn,
+          screen: SignOutModal,
+          options: { headerShown: false },
+        },
+      },
+    },
+  },
   screens: {
-    Home: { screen: HomeTabs },
-    [AppRoutes.LogIn]: {
-      screen: LogIn,
-      options: {
-        headerShown: false,
-      },
-    },
-    [AppRoutes.Registration]: {
-      screen: Registration,
-      options: {
-        headerShown: false,
-      },
-    },
     [AppRoutes.UIKit]: createBottomTabNavigator({
       screenOptions: {
         headerShown: false,
@@ -39,22 +73,23 @@ const RootStack = createNativeStackNavigator({
       },
     }),
   },
-}).with(({ Navigator }) => (
-  <GestureHandlerRootView>
-    <KeyboardProvider>
-      <CustomHighlightProvider>
-        <Navigator />
-      </CustomHighlightProvider>
-    </KeyboardProvider>
-  </GestureHandlerRootView>
-));
+}).with(({ Navigator }) => {
+  return (
+    <GestureHandlerRootView>
+      <KeyboardProvider>
+        <CustomHighlightProvider>
+          <Navigator />
+        </CustomHighlightProvider>
+        <KeyboardToolbar>
+          <KeyboardToolbar.Prev />
+          <KeyboardToolbar.Next />
+          <KeyboardToolbar.Done />
+        </KeyboardToolbar>
+      </KeyboardProvider>
+    </GestureHandlerRootView>
+  );
+});
 
-type RootStackParamList = StaticParamList<typeof RootStack>;
-
-declare global {
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
-}
+export type RootStackParamList = StaticParamList<typeof RootStack>;
 
 export const Navigation = createStaticNavigation(RootStack);

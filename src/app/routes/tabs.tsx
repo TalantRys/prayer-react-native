@@ -1,3 +1,4 @@
+import { SignOut } from '@features/sign-out';
 import { Followed } from '@pages/followed';
 import { MyDesk } from '@pages/my-desk';
 import { UsersDesks } from '@pages/users-desks';
@@ -13,7 +14,11 @@ import React from 'react';
 
 export const HomeTabs = createBottomTabNavigator({
   screenOptions: {
-    headerShown: false,
+    headerRight: SignOut,
+    // fix empty padding
+    headerRightContainerStyle: {
+      paddingRight: 16,
+    },
     animation: 'shift',
     tabBarActiveTintColor: COLORS.primary[800],
     tabBarInactiveTintColor: COLORS.primary[600],

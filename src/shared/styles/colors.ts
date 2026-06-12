@@ -1,6 +1,7 @@
 export const COLORS = {
   bgColor: '#fcfcfc',
   cursorColor: '#de6352',
+  modalOverlayColor: '#2a2a2ae4',
   primary: {
     800: '#2a2a2a',
     700: '#696969',
