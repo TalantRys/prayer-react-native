@@ -7,4 +7,5 @@ export const enum AppRoutes {
   RegisterSuccess = 'RegisterFormSuccess',
   MyDesk = 'MyDesk',
   UsersDesks = 'UsersDesks',
+  SignOut = 'ConfirmSignOut',
 }

@@ -1,5 +1,4 @@
 import { useIsSignedIn, useIsSignedOut } from '@app/model';
-import { authActions } from '@entities/auth';
 import {
   LoginScreen,
   RegisterFormSuccess,
@@ -13,35 +12,26 @@ import {
 } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AppRoutes } from '@shared/constants';
-import { useAppDispatch } from '@shared/store';
-import { CustomHighlightProvider, ExitButton } from '@shared/ui';
+import { CustomHighlightProvider } from '@shared/ui';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   KeyboardProvider,
   KeyboardToolbar,
 } from 'react-native-keyboard-controller';
 import { HomeTabs } from './tabs';
-
-const Logout = () => {
-  const dispatch = useAppDispatch();
-  return <ExitButton onPress={() => dispatch(authActions.logout())} />;
-};
+import { SignOutModal } from '@features/sign-out';
+import { COLORS } from '@shared/styles';
 
 const RootStack = createNativeStackNavigator({
   groups: {
     SignedIn: {
       if: useIsSignedIn,
+      screenOptions: {
+        headerShown: false,
+      },
       screens: {
         [AppRoutes.Home]: HomeTabs,
-        [AppRoutes.RegisterSuccess]: {
-          screen: RegisterFormSuccess,
-          options: {
-            headerShown: false,
-          },
-        },
-      },
-      screenOptions: {
-        headerRight: Logout,
+        [AppRoutes.RegisterSuccess]: RegisterFormSuccess,
       },
     },
     SignedOut: {
@@ -52,6 +42,22 @@ const RootStack = createNativeStackNavigator({
       screens: {
         [AppRoutes.Login]: LoginScreen,
         [AppRoutes.Registration]: RegistrationScreen,
+      },
+    },
+    Modal: {
+      screenOptions: {
+        presentation: 'transparentModal',
+        animation: 'fade',
+        contentStyle: {
+          backgroundColor: COLORS.modalOverlayColor,
+        },
+      },
+      screens: {
+        [AppRoutes.SignOut]: {
+          if: useIsSignedIn,
+          screen: SignOutModal,
+          options: { headerShown: false },
+        },
       },
     },
   },
