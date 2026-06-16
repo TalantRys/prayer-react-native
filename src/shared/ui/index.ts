@@ -12,6 +12,8 @@ import ExitButton from './ExitButton';
 import CloseButton from './CloseButton';
 import LongPress from './LongPress';
 import CustomHighlightProvider from './CustomHighlightProvider';
+import SafeContainer from './SafeContainer';
+import Spacer from './Spacer';
 
 export * from './icons';
 
@@ -30,4 +32,6 @@ export {
   CloseButton,
   LongPress,
   CustomHighlightProvider,
+  SafeContainer,
+  Spacer,
 };
