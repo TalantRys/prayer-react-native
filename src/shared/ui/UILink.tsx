@@ -1,14 +1,26 @@
-import { StyleSheet } from 'react-native';
-import React, { useState } from 'react';
-import { Link } from '@react-navigation/native';
+import { Link, LinkProps } from '@react-navigation/native';
 import { COLORS, TYPOGRAPHY } from '@shared/styles';
+import React, { useState } from 'react';
+import { StyleSheet, TextProps } from 'react-native';
 
-type UILinkProps = React.ComponentPropsWithRef<typeof Link>;
+type UILinkProps<RouteName extends keyof RootStackParamList> = LinkProps<
+  RootStackParamList,
+  RouteName
+>;
 
-const UILink = ({ disabled, style, ...props }: UILinkProps) => {
+const UILink = <RouteName extends keyof RootStackParamList>({
+  disabled,
+  style,
+  ...props
+}: UILinkProps<RouteName> & TextProps) => {
   const [isPressed, setIsPressed] = useState(false);
+
+  const TypedLink = Link as React.ComponentType<
+    UILinkProps<RouteName> & TextProps
+  >;
+
   return (
-    <Link
+    <TypedLink
       {...props}
       suppressHighlighting={true}
       onPressIn={() => setIsPressed(true)}
