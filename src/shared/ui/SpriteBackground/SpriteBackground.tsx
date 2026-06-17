@@ -7,13 +7,23 @@ import LinearGradient from 'react-native-linear-gradient';
 interface SpriteBackgroundProps extends ViewProps {}
 
 const SpriteBackground = ({ children, style }: SpriteBackgroundProps) => {
+  const [isLoaded, setIsLoaded] = React.useState(false);
+
+  React.useEffect(() => {
+    Image.prefetch(Image.resolveAssetSource(require('./bgmask.webp')).uri).then(
+      loaded => {
+        setIsLoaded(loaded);
+      },
+    );
+  }, []);
+
   return (
     <View style={[styles.container, style]}>
       <MaskedView
         style={styles.maskedView}
-        androidRenderingMode={'hardware'}
+        key={isLoaded ? 'mask' : undefined}
         maskElement={
-          <Image source={require('./bgmask.png')} style={styles.mask} />
+          <Image source={require('./bgmask.webp')} style={styles.mask} />
         }
       >
         <LinearGradient
@@ -39,5 +49,10 @@ const styles = StyleSheet.create({
     height: '100%',
     backgroundColor: 'transparent',
   },
-  gradient: { width: '100%', height: '100%', borderRadius: RADIUS.radius8 },
+  gradient: {
+    width: '100%',
+    height: '100%',
+    opacity: 0.53,
+    borderRadius: RADIUS.radius8,
+  },
 });
