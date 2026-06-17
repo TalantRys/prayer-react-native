@@ -10,7 +10,7 @@ const SpriteBackground = ({ children, style }: SpriteBackgroundProps) => {
   const [isLoaded, setIsLoaded] = React.useState(false);
 
   React.useEffect(() => {
-    Image.prefetch(Image.resolveAssetSource(require('./bgmask.png')).uri).then(
+    Image.prefetch(Image.resolveAssetSource(require('./bgmask.webp')).uri).then(
       loaded => {
         setIsLoaded(loaded);
       },
@@ -23,7 +23,7 @@ const SpriteBackground = ({ children, style }: SpriteBackgroundProps) => {
         style={styles.maskedView}
         key={isLoaded ? 'mask' : undefined}
         maskElement={
-          <Image source={require('./bgmask.png')} style={styles.mask} />
+          <Image source={require('./bgmask.webp')} style={styles.mask} />
         }
       >
         <LinearGradient
