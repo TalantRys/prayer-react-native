@@ -1,15 +1,9 @@
 import { Action, ThunkAction } from '@reduxjs/toolkit';
-import type { RootStackParamList } from '../routes';
+import { StaticParamList } from '@react-navigation/native';
+import type { RootStackType } from '../routes';
 import { store } from '../store';
 
 declare global {
-  /*
-   * Navigation route
-   */
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
-
   /*
    * RTK global type
    */
@@ -26,4 +20,20 @@ declare global {
     unknown,
     Action
   >;
+
+  /*
+   * Navigation route
+   */
+  type RootStackParamList = StaticParamList<RootStackType>;
+
+  namespace ReactNavigation {
+    interface RootParamList extends RootStackParamList {}
+  }
+}
+
+/*
+ * Navigation route
+ */
+declare module '@react-navigation/core' {
+  interface RootNavigator extends RootStackType {}
 }
