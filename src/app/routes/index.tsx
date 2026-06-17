@@ -6,10 +6,7 @@ import {
 } from '@pages/auth';
 import { UiKit } from '@pages/ui-kit';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import {
-  createStaticNavigation,
-  StaticParamList,
-} from '@react-navigation/native';
+import { createStaticNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { AppRoutes } from '@shared/constants';
 import { CustomHighlightProvider } from '@shared/ui';
@@ -90,6 +87,6 @@ const RootStack = createNativeStackNavigator({
   );
 });
 
-export type RootStackParamList = StaticParamList<typeof RootStack>;
+export type RootStackType = typeof RootStack;
 
 export const Navigation = createStaticNavigation(RootStack);
