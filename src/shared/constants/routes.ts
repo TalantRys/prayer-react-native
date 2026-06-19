@@ -8,4 +8,6 @@ export const enum AppRoutes {
   MyDesk = 'MyDesk',
   UsersDesks = 'UsersDesks',
   SignOut = 'ConfirmSignOut',
+  Details = 'Details',
+  ColumnDetails = 'ColumnDetails',
 }

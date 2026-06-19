@@ -6,14 +6,23 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { AppRoutes } from '@shared/constants';
 import { COLORS, RADIUS, TYPOGRAPHY } from '@shared/styles';
 import {
+  UIHeader,
   MyDesk as MyDeskIcon,
   Subscribers as SubscribersIcon,
   UsersDesks as UsersDesksIcon,
 } from '@shared/ui';
 import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const HomeTabs = createBottomTabNavigator({
   screenOptions: {
+    header: props => <UIHeader {...props} />,
+    headerTitleAlign: 'left',
+    headerTitleStyle: {
+      fontFamily: TYPOGRAPHY.title2SemiBold.fontFamily,
+      fontSize: TYPOGRAPHY.title2SemiBold.fontSize,
+      fontWeight: undefined,
+    },
     headerRight: SignOut,
     // fix empty padding
     headerRightContainerStyle: {
@@ -52,7 +61,7 @@ export const HomeTabs = createBottomTabNavigator({
     },
   },
 }).with(({ Navigator }) => {
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
 
   return (
     <Navigator
