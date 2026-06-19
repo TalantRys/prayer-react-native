@@ -27,16 +27,6 @@ export const HomeTabs = createBottomTabNavigator({
       fontWeight: undefined,
       ...TYPOGRAPHY.caption1Regular,
     },
-    tabBarStyle: {
-      boxShadow: COLORS.shadow1,
-      backgroundColor: COLORS.primary[100],
-      borderTopLeftRadius: RADIUS.radius8,
-      borderTopRightRadius: RADIUS.radius8,
-      paddingHorizontal: 20,
-      paddingTop: 12,
-      paddingBottom: 36,
-      minHeight: 105,
-    },
   },
   screens: {
     [AppRoutes.MyDesk]: {
@@ -61,4 +51,22 @@ export const HomeTabs = createBottomTabNavigator({
       },
     },
   },
+}).with(({ Navigator }) => {
+  const { top, bottom } = useSafeAreaInsets();
+
+  return (
+    <Navigator
+      screenOptions={{
+        tabBarStyle: {
+          boxShadow: COLORS.shadow1,
+          backgroundColor: COLORS.primary[100],
+          borderTopLeftRadius: RADIUS.radius8,
+          borderTopRightRadius: RADIUS.radius8,
+          paddingHorizontal: 20,
+          paddingTop: 12,
+          height: 70 + bottom,
+        },
+      }}
+    />
+  );
 });
