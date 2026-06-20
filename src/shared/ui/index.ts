@@ -14,6 +14,7 @@ import LongPress from './LongPress';
 import CustomHighlightProvider from './CustomHighlightProvider';
 import SafeContainer from './SafeContainer';
 import Spacer from './Spacer';
+import UIHeader from './UIHeader';
 
 export * from './icons';
 
@@ -34,4 +35,5 @@ export {
   CustomHighlightProvider,
   SafeContainer,
   Spacer,
+  UIHeader,
 };
