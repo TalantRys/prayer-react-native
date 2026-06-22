@@ -18,6 +18,7 @@ import {
 import { HomeTabs } from './tabs';
 import { SignOutModal } from '@features/sign-out';
 import { COLORS } from '@shared/styles';
+import { DetailsStack } from './details';
 
 const RootStack = createNativeStackNavigator({
   groups: {
@@ -29,6 +30,12 @@ const RootStack = createNativeStackNavigator({
       screens: {
         [AppRoutes.Home]: HomeTabs,
         [AppRoutes.RegisterSuccess]: RegisterFormSuccess,
+        [AppRoutes.Details]: {
+          screen: DetailsStack,
+          options: {
+            animation: 'slide_from_bottom',
+          },
+        },
       },
     },
     SignedOut: {

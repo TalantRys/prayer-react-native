@@ -1,3 +1,3 @@
-import MyDesk from './MyDesk.tsx'
+import MyDesk from './MyDesk.tsx';
 
-export { MyDesk }
+export { MyDesk };
