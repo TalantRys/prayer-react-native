@@ -6,7 +6,7 @@ export const baseApi = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers, { getState }) => {
-      const token = getState().auth.userToken;
+      const token = (getState() as RootState).auth.userToken;
       if (token) {
         // include token in req header
         headers.set('authorization', `Bearer ${token}`);

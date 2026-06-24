@@ -1,17 +1,22 @@
-import { baseApi, Desks, FindDesksResponseDto } from '@shared/api';
+import { baseApi, Desks, FindColumnsResponseDto, LimitArgs } from '@shared/api';
 import { API_PATHS } from '@shared/constants';
+
+type GetColumnsByDeskArgs = LimitArgs & { id: Desks['id'] };
 
 export const columnsApi = baseApi.injectEndpoints({
   endpoints: builder => ({
-    getMyDesk: builder.query<Desks, void>({
-      query: () => API_PATHS.desks.my,
-    }),
-    getDesk: builder.query<FindDesksResponseDto, Desks['id']>({
-      query: id => ({
-        url: API_PATHS.desks.columns(id).concat('?limit=3'),
-      }),
+    getColumnsByDesk: builder.query<
+      FindColumnsResponseDto,
+      GetColumnsByDeskArgs
+    >({
+      query: ({ id, limit = 100, afterCursor }) => {
+        let query = API_PATHS.desks.columns(id).concat(`?limit=${limit}`);
+        afterCursor && query.concat(`&afterCursor=${afterCursor}`);
+
+        return query;
+      },
     }),
   }),
 });
 
-export const { useGetMyDeskQuery, useGetDeskQuery } = columnsApi;
+export const { useGetColumnsByDeskQuery } = columnsApi;

@@ -114,3 +114,8 @@ export interface FindCommentsResponseDto {
   data?: Comments[];
   cursor?: CursorDto;
 }
+
+export type LimitArgs = {
+  limit?: number;
+  afterCursor?: CursorDto['afterCursor'];
+};
