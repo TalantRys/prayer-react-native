@@ -13,6 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { rozeniteDevToolsEnhancer } from '@rozenite/redux-devtools-plugin';
 
 import reducers from './ducks';
+import { baseApi } from '@shared/api';
 
 const persistConfig = {
   key: 'root',
@@ -29,7 +30,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }),
+    }).concat(baseApi.middleware),
   enhancers: getDefaultEnhancers =>
     getDefaultEnhancers().concat(rozeniteDevToolsEnhancer()),
 });
