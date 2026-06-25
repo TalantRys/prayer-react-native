@@ -1,21 +1,28 @@
+import { Columns } from '@shared/api';
 import { LongPress } from '@shared/ui';
 import React, { useState } from 'react';
-import { styles } from './Desk.styles';
+import { styles } from './Column.styles';
 
-interface DeskProps {
-  id: string;
-  deskTitle: string;
+interface ColumnProps {
+  id: Columns['id'] | string;
+  title: Columns['title'];
   disabled?: boolean;
-  onDeskDelete: () => void;
+  onColumnDelete: () => void;
 }
-const Desk = ({ id, deskTitle, disabled, onDeskDelete }: DeskProps) => {
-  const [title, setTitle] = useState(deskTitle);
+
+const Column = ({
+  id,
+  title: columnTitle,
+  disabled,
+  onColumnDelete,
+}: ColumnProps) => {
+  const [title, setTitle] = useState(columnTitle);
   return (
     <LongPress>
       <LongPress.Wrapper
-        id={id}
+        id={id.toString()}
         disabled={disabled}
-        onCardDelete={onDeskDelete}
+        onCardDelete={onColumnDelete}
         style={({ pressed }) => [styles.wrapper, pressed && styles.pressed]}
       >
         <LongPress.Field
@@ -29,4 +36,4 @@ const Desk = ({ id, deskTitle, disabled, onDeskDelete }: DeskProps) => {
   );
 };
 
-export default Desk;
+export default Column;

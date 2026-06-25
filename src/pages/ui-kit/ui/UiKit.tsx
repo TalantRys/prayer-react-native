@@ -1,5 +1,5 @@
+import { Column } from '@entities/columns';
 import { ChatSendButton, CommentInput } from '@features/comment';
-import { Desk } from '@features/desk';
 import { PrayButton, PrayerCard } from '@features/prayer';
 import { HeaderTitle } from '@react-navigation/elements';
 import { AppRoutes } from '@shared/constants';
@@ -300,10 +300,10 @@ export default function UiKit() {
                 borderRadius: RADIUS.radius8,
               }}
             >
-              <Desk
+              <Column
                 id={item.id}
-                deskTitle={item.title}
-                onDeskDelete={() => testCardDelete(item.id)}
+                title={item.title}
+                onColumnDelete={() => testCardDelete(item.id)}
                 disabled={item.disabled}
               />
             </HighlightableElement>

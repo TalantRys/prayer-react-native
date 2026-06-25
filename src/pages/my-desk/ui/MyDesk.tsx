@@ -1,23 +1,36 @@
-import { useGetDeskQuery, useGetMyDeskQuery } from '@entities/columns';
-import { Button } from '@react-navigation/elements';
-import { useNavigation } from '@react-navigation/native';
-import { AppRoutes } from '@shared/constants';
-import { EmptyData, Sketch } from '@shared/ui';
-import { View } from 'react-native';
+import { ColumnsList, useGetColumnsByDeskQuery } from '@entities/columns';
+import { useGetMyDeskQuery } from '@entities/desks';
+import { skipToken } from '@reduxjs/toolkit/query/react';
+import { globalStyles } from '@shared/styles';
+import { EmptyData, Sketch, UILoader } from '@shared/ui';
+import { StyleSheet, View } from 'react-native';
 
 export default function MyDesk() {
-  const navigation = useNavigation();
+  const { data, isSuccess } = useGetMyDeskQuery();
+  const { data: deskData, isLoading } = useGetColumnsByDeskQuery(
+    isSuccess ? { id: data?.id } : skipToken,
+  );
+  const isEmpty = deskData?.data?.length === 0;
 
-  const { data, error, isLoading } = useGetMyDeskQuery();
-
-  if (isLoading) {
-    const test = useGetDeskQuery(data?.id);
-    console.log(test);
-  }
-
-  return (
-    <View>
-      <EmptyData Icon={Sketch} text={"You haven't created any column."} />
+  return isEmpty ? (
+    <EmptyData Icon={Sketch} text={"You haven't created any column."} />
+  ) : (
+    <View style={[globalStyles.flex, globalStyles.padH]}>
+      {isLoading ? (
+        <View style={styles.loader}>
+          <UILoader size={'large'} dark />
+        </View>
+      ) : (
+        <ColumnsList data={deskData?.data} />
+      )}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  loader: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+  },
+});

@@ -7,4 +7,5 @@ export default StyleSheet.create({
   flexGrow: {
     flexGrow: 1,
   },
+  padH: { paddingHorizontal: 16 },
 });

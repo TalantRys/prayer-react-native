@@ -31,7 +31,7 @@ const SpriteBackground = ({ children, style }: SpriteBackgroundProps) => {
           style={styles.gradient}
           useAngle={true}
           angle={137}
-          angleCenter={{ x: 0.5, y: 0.5 }}
+          angleCenter={{ x: 0.5, y: 1.2 }}
         />
       </MaskedView>
       {children}
@@ -42,7 +42,7 @@ const SpriteBackground = ({ children, style }: SpriteBackgroundProps) => {
 export default SpriteBackground;
 
 const styles = StyleSheet.create({
-  container: { height: '100%' },
+  container: {},
   maskedView: { flex: 1, ...StyleSheet.absoluteFill },
   mask: {
     width: '100%',
