@@ -3,6 +3,7 @@ import { BASE_URL } from '@shared/config';
 
 export const baseApi = createApi({
   reducerPath: 'baseApi',
+  tagTypes: ['Columns'],
   baseQuery: fetchBaseQuery({
     baseUrl: BASE_URL,
     prepareHeaders: (headers, { getState }) => {

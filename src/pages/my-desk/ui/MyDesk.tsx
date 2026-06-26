@@ -1,8 +1,9 @@
 import { ColumnsList, useGetColumnsByDeskQuery } from '@entities/columns';
 import { useGetMyDeskQuery } from '@entities/desks';
 import { skipToken } from '@reduxjs/toolkit/query/react';
+import { AppRoutes } from '@shared/constants';
 import { globalStyles } from '@shared/styles';
-import { EmptyData, Sketch, UILoader } from '@shared/ui';
+import { EmptyData, OpenModalButton, Sketch, UILoader } from '@shared/ui';
 import { StyleSheet, View } from 'react-native';
 
 export default function MyDesk() {
@@ -16,6 +17,7 @@ export default function MyDesk() {
     <EmptyData Icon={Sketch} text={"You haven't created any column."} />
   ) : (
     <View style={[globalStyles.flex, globalStyles.padH]}>
+      <OpenModalButton route={AppRoutes.ColumnForm} />
       {isLoading ? (
         <View style={styles.loader}>
           <UILoader size={'large'} dark />

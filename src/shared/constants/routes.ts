@@ -10,4 +10,5 @@ export const enum AppRoutes {
   SignOut = 'ConfirmSignOut',
   Details = 'Details',
   ColumnDetails = 'ColumnDetails',
+  ColumnForm = 'New Column',
 }

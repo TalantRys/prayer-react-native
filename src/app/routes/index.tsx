@@ -19,6 +19,7 @@ import { HomeTabs } from './tabs';
 import { SignOutModal } from '@features/sign-out';
 import { COLORS } from '@shared/styles';
 import { DetailsStack } from './details';
+import { ColumnForm } from '@entities/columns';
 
 const RootStack = createNativeStackNavigator({
   groups: {
@@ -49,7 +50,9 @@ const RootStack = createNativeStackNavigator({
       },
     },
     Modal: {
+      if: useIsSignedIn,
       screenOptions: {
+        headerShown: false,
         presentation: 'transparentModal',
         animation: 'fade',
         contentStyle: {
@@ -57,11 +60,8 @@ const RootStack = createNativeStackNavigator({
         },
       },
       screens: {
-        [AppRoutes.SignOut]: {
-          if: useIsSignedIn,
-          screen: SignOutModal,
-          options: { headerShown: false },
-        },
+        [AppRoutes.ColumnForm]: ColumnForm,
+        [AppRoutes.SignOut]: SignOutModal,
       },
     },
   },

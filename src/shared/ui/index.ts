@@ -16,6 +16,7 @@ import SafeContainer from './SafeContainer';
 import Spacer from './Spacer';
 import UIHeader from './UIHeader';
 import EmptyData from './EmptyData';
+import OpenModalButton from './OpenModalButton';
 
 export * from './icons';
 
@@ -38,4 +39,5 @@ export {
   SafeContainer,
   Spacer,
   EmptyData,
+  OpenModalButton,
 };
